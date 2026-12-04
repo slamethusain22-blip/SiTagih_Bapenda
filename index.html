@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITAGIH — Dashboard BAPENDA Provinsi Gorontalo</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#08183A',
+              900: '#0C2352',
+              800: '#0E2A63',
+              700: '#173B82',
+            },
+            gold: {
+              400: '#F5B700',
+              500: '#E0A800',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js & DataLabels Plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+  <!-- SheetJS (Export Excel .xlsx) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- jsPDF & AutoTable (Export PDF Resmi) -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <style>
+    /* Reset khusus overlay penuh untuk Blogger */
+    #sitagih-root {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #F1F5F9;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #1E293B;
+      box-sizing: border-box;
+    }
+    #sitagih-root *, #sitagih-root *::before, #sitagih-root *::after {
+      box-sizing: border-box;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom scrollbar halus */
+    .sitagih-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .sitagih-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sitagih-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .sitagih-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Sidebar gradient institusional */
+    .sidebar-navy {
+      background: linear-gradient(180deg, #0B1E52 0%, #102C70 50%, #163E91 100%);
+    }
+    /* Hero Banner panoramik sesuai desain referensi */
+    .hero-banner {
+      background: linear-gradient(105deg, #F0F6FF 0%, #FFFFFF 38%, #DCEBFF 72%, #B8D7FF 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Header panel biru tua gradasi */
+    .panel-header-navy {
+      background: linear-gradient(90deg, #0D2B6B 0%, #164096 100%);
+    }
+    /* Footer institusional biru tua dengan gelombang emas */
+    .footer-navy {
+      background: linear-gradient(90deg, #081C4B 0%, #0E2C6E 50%, #081C4B 100%);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="m-0 p-0 overflow-hidden bg-slate-100">
+
+<!-- KODE THUMBNAIL BLOGGER TERSEMBUNYI -->
+<div style="display:none;"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-SITAGIH-BAPENDA-GORONTALO/s1600/sitagih-thumb.png" alt="SITAGIH BAPENDA Provinsi Gorontalo" /></div>
+
+<!-- CONTAINER UTAMA FULL-PAGE OVERLAY -->
+<div id="sitagih-root" class="flex flex-col">
+
+  <!-- ==================== 1. HALAMAN LOGIN (KHUSUS ADMIN) ==================== -->
+  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at top right, #173B82 0%, #0C2352 55%, #071430 100%);">
+    <!-- Ornamen Dekoratif -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden opacity-20">
+      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-500 blur-3xl"></div>
+      <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-amber-400 blur-3xl"></div>
+    </div>
+
+    <div class="relative w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 overflow-hidden animate-fade-in">
+      <!-- Header Login dengan Logo Baru BAPENDA Provinsi Gorontalo -->
+      <div class="bg-gradient-to-b from-[#071430] via-[#0C2352] to-[#173B82] px-6 py-7 text-center relative">
+        <div class="mx-auto w-28 h-28 flex items-center justify-center mb-2 drop-shadow-lg">
+          <!-- Logo Resmi BAPENDA Provinsi Gorontalo (3 Cincin Bertaut + Panah Motif Karawo) -->
+          <svg class="w-28 h-28" viewBox="0 0 220 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="arrowLeftClip">
+                <path d="M110 62 L80 116 L96 112 C98 142 96 164 84 188 C99 183 107 174 110 162 Z"/>
+              </clipPath>
+              <clipPath id="arrowRightClip">
+                <path d="M110 62 L140 116 L124 112 C122 142 120 156 110 162 Z"/>
+              </clipPath>
+            </defs>
+            <!-- Cincin Atas (Biru Tua) -->
+            <circle cx="110" cy="64" r="42" stroke="#FFFFFF" stroke-width="21" fill="none"/>
+            <circle cx="110" cy="64" r="42" stroke="#1E3A8A" stroke-width="15" fill="none"/>
+            <!-- Cincin Kiri Bawah (Hijau) -->
+            <circle cx="72" cy="128" r="42" stroke="#FFFFFF" stroke-width="21" fill="none"/>
+            <circle cx="72" cy="128" r="42" stroke="#009245" stroke-width="15" fill="none"/>
+            <!-- Cincin Kanan Bawah (Emas/Ochre) -->
+            <circle cx="148" cy="128" r="42" stroke="#FFFFFF" stroke-width="21" fill="none"/>
+            <circle cx="148" cy="128" r="42" stroke="#C69214" stroke-width="15" fill="none"/>
+            <!-- Efek Anyaman / Tautan Cincin -->
+            <path d="M74 84 A42 42 0 0 1 114 96" stroke="#FFFFFF" stroke-width="21" stroke-linecap="butt" fill="none"/>
+            <path d="M74 84 A42 42 0 0 1 114 96" stroke="#009245" stroke-width="15" stroke-linecap="butt" fill="none"/>
+            <path d="M140 36 A42 42 0 0 1 143 92" stroke="#FFFFFF" stroke-width="21" stroke-linecap="butt" fill="none"/>
+            <path d="M140 36 A42 42 0 0 1 143 92" stroke="#1E3A8A" stroke-width="15" stroke-linecap="butt" fill="none"/>
+            <!-- Panah Tengah Melengkung ke Atas (Outline Putih) -->
+            <path d="M110 56 L74 120 L94 115 C96 144 93 166 79 192 C102 186 121 168 126 115 L146 120 L110 56 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Sisi Kiri Panah (Emas) -->
+            <path d="M110 62 L80 116 L96 112 C98 142 96 164 84 188 C99 183 107 174 110 162 Z" fill="#D4A017"/>
+            <!-- Sisi Kanan Panah (Biru Tua) -->
+            <path d="M110 62 L140 116 L124 112 C122 142 120 156 110 162 Z" fill="#1E3A8A"/>
+            <!-- Motif Geometris Karawo pada Panah -->
+            <g stroke="#FFF3C4" stroke-width="1.6" fill="none" opacity="0.9">
+              <path d="M110 78 L119 90 L110 102 L101 90 Z"/>
+              <path d="M110 85 L114 90 L110 95 L106 90 Z"/>
+              <path d="M96 104 L104 112 L96 120"/>
+              <path d="M124 104 L116 112 L124 120"/>
+              <path d="M104 124 L114 134 L104 144 L97 134 Z"/>
+              <path d="M102 148 L111 156 L101 166"/>
+              <line x1="94" y1="98" x2="94" y2="112"/>
+              <line x1="126" y1="98" x2="126" y2="112"/>
+            </g>
+          </svg>
+        </div>
+        <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-tight">BADAN PENDAPATAN DAERAH</h1>
+        <p class="text-xs sm:text-sm font-extrabold text-blue-100 uppercase tracking-wider mt-0.5">PROVINSI GORONTALO</p>
+        <p class="text-[11px] font-semibold italic text-amber-400 mt-1">Transformasi Pendapatan, Kemandirian Daerah</p>
+        <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-amber-400 to-blue-500"></div>
+      </div>
+
+      <!-- Form Login (Tanpa Input Username — Khusus bapendaprov) -->
+      <div class="p-6 sm:p-7">
+        <div class="mb-4 px-3.5 py-2.5 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#0E2A63]"></i>
+            <span class="text-xs font-bold text-[#0E2A63]">Akun Akses:</span>
+          </div>
+          <span class="text-xs font-extrabold text-blue-700 bg-white px-2.5 py-0.5 rounded-lg border border-blue-200">bapendaprov</span>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-password" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Masukkan password bapendaprov..."
+                class="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition" />
+              <button type="button" id="toggle-pwd" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1" aria-label="Tampilkan Password">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-red-600"></i>
+            <span id="login-error-text">Password yang dimasukkan salah.</span>
+          </div>
+
+          <button type="submit" id="login-submit-btn"
+            class="w-full py-3 px-4 rounded-xl bg-[#0E2A63] hover:bg-[#173B82] text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Masuk ke SITAGIH</span>
+          </button>
+        </form>
+
+        <!-- Quick Fill Demo (Khusus bapendaprov, tampil saat IS_PREVIEW === true) -->
+        <div id="preview-quick-fill" class="hidden mt-5 pt-4 border-t border-slate-200">
+          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider text-center mb-2.5">Mode Preview — Isi Cepat Password</p>
+          <button type="button" onclick="quickFill('bapenda2026')"
+            class="w-full px-3 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 text-xs font-bold transition text-center">
+            Isi Otomatis Password <span class="text-blue-700">(bapendaprov)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 px-6 py-3 text-center border-t border-slate-200">
+        <p class="text-[11px] text-slate-500 font-medium">SITAGIH • BAPENDA Provinsi Gorontalo</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. APLIKASI UTAMA (DASHBOARD) ==================== -->
+  <div id="app-shell" class="hidden flex flex-col h-full w-full overflow-hidden">
+
+    <!-- BARIS ATAS: SIDEBAR + KONTEN UTAMA -->
+    <div class="flex flex-1 min-h-0 w-full overflow-hidden">
+
+      <!-- Mobile Backdrop -->
+      <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+
+      <!-- SIDEBAR KIRI (SESUAI REFERENSI FOTO) -->
+      <aside id="sidebar" class="sidebar-navy fixed lg:static inset-y-0 left-0 z-50 w-60 shrink-0 flex flex-col text-white transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-2xl overflow-hidden">
+        <!-- Identitas Instansi -->
+        <div class="pt-5 pb-4 px-4 text-center relative">
+          <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden absolute top-3 right-3 p-1.5 rounded-lg text-blue-200 hover:bg-white/10">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+          <div class="mx-auto w-20 h-20 flex items-center justify-center mb-1.5 drop-shadow-md">
+            <!-- Logo Resmi BAPENDA Provinsi Gorontalo (3 Cincin Bertaut + Panah Motif Karawo) -->
+            <svg class="w-20 h-20" viewBox="0 0 220 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Cincin Atas (Biru Tua) -->
+              <circle cx="110" cy="64" r="42" stroke="#FFFFFF" stroke-width="21" fill="none"/>
+              <circle cx="110" cy="64" r="42" stroke="#1E3A8A" stroke-width="15" fill="none"/>
+              <!-- Cincin Kiri Bawah (Hijau) -->
+              <circle cx="72" cy="128" r="42" stroke="#FFFFFF" stroke-width="21" fill="none"/>
+              <circle cx="72" cy="128" r="42" stroke="#009245" stroke-width="15" fill="none"/>
+              <!-- Cincin Kanan Bawah (Emas/Ochre) -->
+              <circle cx="148" cy="128" r="42" stroke="#FFFFFF" stroke-width="21" fill="none"/>
+              <circle cx="148" cy="128" r="42" stroke="#C69214" stroke-width="15" fill="none"/>
+              <!-- Efek Anyaman / Tautan Cincin -->
+              <path d="M74 84 A42 42 0 0 1 114 96" stroke="#FFFFFF" stroke-width="21" stroke-linecap="butt" fill="none"/>
+              <path d="M74 84 A42 42 0 0 1 114 96" stroke="#009245" stroke-width="15" stroke-linecap="butt" fill="none"/>
+              <path d="M140 36 A42 42 0 0 1 143 92" stroke="#FFFFFF" stroke-width="21" stroke-linecap="butt" fill="none"/>
+              <path d="M140 36 A42 42 0 0 1 143 92" stroke="#1E3A8A" stroke-width="15" stroke-linecap="butt" fill="none"/>
+              <!-- Panah Tengah Melengkung ke Atas (Outline Putih) -->
+              <path d="M110 56 L74 120 L94 115 C96 144 93 166 79 192 C102 186 121 168 126 115 L146 120 L110 56 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+              <!-- Sisi Kiri Panah (Emas) -->
+              <path d="M110 62 L80 116 L96 112 C98 142 96 164 84 188 C99 183 107 174 110 162 Z" fill="#D4A017"/>
+              <!-- Sisi Kanan Panah (Biru Tua) -->
+              <path d="M110 62 L140 116 L124 112 C122 142 120 156 110 162 Z" fill="#1E3A8A"/>
+              <!-- Motif Geometris Karawo pada Panah -->
+              <g stroke="#FFF3C4" stroke-width="1.6" fill="none" opacity="0.9">
+                <path d="M110 78 L119 90 L110 102 L101 90 Z"/>
+                <path d="M110 85 L114 90 L110 95 L106 90 Z"/>
+                <path d="M96 104 L104 112 L96 120"/>
+                <path d="M124 104 L116 112 L124 120"/>
+                <path d="M104 124 L114 134 L104 144 L97 134 Z"/>
+                <path d="M102 148 L111 156 L101 166"/>
+                <line x1="94" y1="98" x2="94" y2="112"/>
+                <line x1="126" y1="98" x2="126" y2="112"/>
+              </g>
+            </svg>
+          </div>
+          <h2 class="text-base font-extrabold tracking-wide leading-tight">BAPENDA</h2>
+          <p class="text-xs font-bold text-blue-100 leading-tight">Provinsi Gorontalo</p>
+          <p class="text-[11px] font-semibold italic text-amber-400 mt-2 leading-snug">Transformasi Pendapatan<br>Kemandirian Daerah</p>
+          <!-- Aksen Garis Lengkung Emas -->
+          <svg class="mx-auto w-32 h-2.5 mt-1" viewBox="0 0 140 12" fill="none">
+            <path d="M4 9C42 2 98 2 136 6" stroke="#F5B700" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Menu Navigasi (Flush Edge-to-Edge seperti Foto) -->
+        <nav class="flex-1 py-2 space-y-0.5 overflow-y-auto sitagih-scroll">
+          <button type="button" data-nav="ringkasan" onclick="switchView('ringkasan')" class="nav-btn w-full flex items-center gap-3 px-5 py-3 text-sm font-semibold transition text-left">
+            <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
+            <span>Ringkasan Eksekutif</span>
+          </button>
+          <button type="button" data-nav="data" onclick="switchView('data')" class="nav-btn w-full flex items-center gap-3 px-5 py-3 text-sm font-semibold transition text-left">
+            <i data-lucide="database" class="w-4 h-4 shrink-0"></i>
+            <span>Data Tunggakan</span>
+          </button>
+          <button type="button" data-nav="kategori" onclick="switchView('kategori')" class="nav-btn w-full flex items-center gap-3 px-5 py-3 text-sm font-semibold transition text-left">
+            <i data-lucide="bar-chart-2" class="w-4 h-4 shrink-0"></i>
+            <span>Analisis Kategori</span>
+          </button>
+          <button type="button" data-nav="wilayah" onclick="switchView('wilayah')" class="nav-btn w-full flex items-center gap-3 px-5 py-3 text-sm font-semibold transition text-left">
+            <i data-lucide="landmark" class="w-4 h-4 shrink-0"></i>
+            <span>Kabupaten/Kota</span>
+          </button>
+          <button type="button" data-nav="kecamatan" onclick="switchView('kecamatan')" class="nav-btn w-full flex items-center gap-3 px-5 py-3 text-sm font-semibold transition text-left">
+            <i data-lucide="map-pinned" class="w-4 h-4 shrink-0"></i>
+            <span>Kecamatan</span>
+          </button>
+          <button type="button" data-nav="laporan" onclick="switchView('laporan')" class="nav-btn w-full flex items-center gap-3 px-5 py-3 text-sm font-semibold transition text-left">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+            <span>Laporan</span>
+          </button>
+          <button type="button" data-nav="pengaturan" onclick="switchView('pengaturan')" class="nav-btn w-full flex items-center gap-3 px-5 py-3 text-sm font-semibold transition text-left">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+
+        <!-- Ilustrasi Gedung Kantor BAPENDA di Bawah Sidebar (Sesuai Foto) -->
+        <div class="relative mt-auto pt-2 shrink-0 select-none">
+          <svg class="w-full h-24 block" viewBox="0 0 240 96" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sbSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#163E91" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#6FA8FF" stop-opacity="0.35"/>
+              </linearGradient>
+            </defs>
+            <rect width="240" height="96" fill="url(#sbSky)"/>
+            <!-- Atap Limas Gedung -->
+            <polygon points="35,44 120,16 205,44" fill="#8B3A3A" fill-opacity="0.85"/>
+            <polygon points="52,44 120,23 188,44" fill="#A94442" fill-opacity="0.85"/>
+            <!-- Badan Gedung -->
+            <rect x="42" y="44" width="156" height="44" fill="#E2E8F0" fill-opacity="0.88"/>
+            <rect x="92" y="38" width="56" height="50" fill="#F8FAFC" fill-opacity="0.95"/>
+            <!-- Pilar -->
+            <rect x="55" y="48" width="6" height="36" fill="#CBD5E1"/>
+            <rect x="73" y="48" width="6" height="36" fill="#CBD5E1"/>
+            <rect x="161" y="48" width="6" height="36" fill="#CBD5E1"/>
+            <rect x="179" y="48" width="6" height="36" fill="#CBD5E1"/>
+            <!-- Pintu / Plang BAPENDA -->
+            <rect x="108" y="47" width="24" height="14" rx="2" fill="#0E2A63"/>
+            <rect x="106" y="67" width="28" height="21" fill="#1E3A8A"/>
+            <!-- Gelombang Emas & Biru Bawah -->
+            <path d="M0,84 Q70,70 150,86 T240,80 L240,96 L0,96 Z" fill="#F5B700"/>
+            <path d="M0,90 Q80,78 165,91 T240,86 L240,96 L0,96 Z" fill="#081C4B"/>
+          </svg>
+          <div class="px-4 py-1.5 bg-[#081C4B] flex items-center justify-between text-[10px] text-blue-200 border-t border-white/10">
+            <span class="flex items-center gap-1.5">
+              <span id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="conn-label">Mode Preview</span>
+            </span>
+            <span class="font-bold text-amber-400">SITAGIH</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- KONTEN UTAMA KANAN -->
+      <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+
+        <!-- HERO BANNER PANORAMIK (SESUAI REFERENSI FOTO) -->
+        <header class="hero-banner shrink-0 px-4 sm:px-6 pt-3.5 pb-4 shadow-sm z-20 border-b border-blue-200/70">
+          <!-- Ilustrasi Latar Gedung BAPENDA & Awan di Sisi Kanan -->
+          <svg class="pointer-events-none hidden md:block absolute right-0 top-0 h-full w-[540px] opacity-85" viewBox="0 0 540 135" preserveAspectRatio="xMaxYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fadeLeft" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+                <stop offset="30%" stop-color="#FFFFFF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Awan Lembut -->
+            <ellipse cx="320" cy="24" rx="55" ry="16" fill="#FFFFFF" fill-opacity="0.7"/>
+            <ellipse cx="420" cy="30" rx="68" ry="18" fill="#FFFFFF" fill-opacity="0.65"/>
+            <!-- Pohon Kiri & Kanan -->
+            <circle cx="190" cy="86" r="24" fill="#4CAF50" fill-opacity="0.75"/>
+            <circle cx="212" cy="94" r="18" fill="#388E3C" fill-opacity="0.75"/>
+            <circle cx="485" cy="76" r="32" fill="#43A047" fill-opacity="0.8"/>
+            <circle cx="518" cy="88" r="26" fill="#2E7D32" fill-opacity="0.85"/>
+            <!-- Atap Gedung BAPENDA -->
+            <polygon points="222,52 345,14 468,52" fill="#8C3B3B"/>
+            <polygon points="244,52 345,22 446,52" fill="#A94A4A"/>
+            <!-- Badan Gedung -->
+            <rect x="234" y="52" width="222" height="68" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+            <rect x="305" y="42" width="80" height="78" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+            <!-- Pilar & Jendela -->
+            <g fill="#CBD5E1">
+              <rect x="248" y="60" width="12" height="18" rx="1"/>
+              <rect x="268" y="60" width="12" height="18" rx="1"/>
+              <rect x="286" y="60" width="12" height="18" rx="1"/>
+              <rect x="392" y="60" width="12" height="18" rx="1"/>
+              <rect x="410" y="60" width="12" height="18" rx="1"/>
+              <rect x="430" y="60" width="12" height="18" rx="1"/>
+            </g>
+            <!-- Papan Nama Gedung -->
+            <rect x="323" y="54" width="44" height="16" rx="2" fill="#0E2A63"/>
+            <text x="345" y="64" text-anchor="middle" fill="#F5B700" font-size="6.5" font-weight="bold" font-family="sans-serif">BAPENDA</text>
+            <!-- Pintu Masuk -->
+            <rect x="331" y="80" width="28" height="36" rx="2" fill="#1E3A8A"/>
+            <!-- Masking gradasi putih dari kiri -->
+            <rect x="0" y="0" width="230" height="135" fill="url(#fadeLeft)"/>
+            <!-- Pita Gelombang Biru & Emas di Bawah -->
+            <path d="M0,124 Q170,136 330,118 T540,120 L540,135 L0,135 Z" fill="#0E2A63"/>
+            <path d="M0,119 Q170,132 330,114 T540,116 L540,122 Q330,119 170,134 L0,125 Z" fill="#F5B700"/>
+          </svg>
+
+          <!-- Garis Gelombang Bawah untuk Mobile -->
+          <div class="md:hidden absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0E2A63] via-[#F5B700] to-[#0D6EFD]"></div>
+
+          <div class="relative z-10 flex flex-col xl:flex-row xl:items-end justify-between gap-3">
+            <!-- Kiri: Hamburger + Judul Utama + Ribbon Emas -->
+            <div class="flex items-start gap-3">
+              <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden mt-1 p-2 rounded-xl bg-[#0E2A63] text-white shadow-sm hover:bg-[#173B82]">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+              </button>
+              <div>
+                <h1 class="text-xl sm:text-3xl font-extrabold text-[#0B2253] tracking-tight leading-none">DASHBOARD</h1>
+                <p class="text-xs sm:text-base font-extrabold text-[#0E2A63] uppercase tracking-wide mt-1">BAPENDA PROVINSI GORONTALO</p>
+                <div class="inline-flex items-center mt-2 px-4 py-1 rounded-full bg-gradient-to-r from-[#0C265E] to-[#1A469B] shadow-md border border-blue-700/40">
+                  <span class="text-[11px] sm:text-xs font-bold italic text-amber-400 tracking-wide">Transformasi Pendapatan Kemandirian Daerah</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kanan Bawah: 3 Filter Pill (Cut-off, Wilayah, Admin) -->
+            <div class="flex flex-wrap items-center gap-2 pb-0.5">
+              <!-- 1. Filter Tanggal Cut-off -->
+              <div class="flex items-center gap-2 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl px-3 py-1.5 shadow-sm">
+                <i data-lucide="calendar" class="w-4 h-4 text-[#0E2A63] shrink-0"></i>
+                <div class="flex flex-col">
+                  <span class="text-[9px] font-bold text-slate-400 uppercase leading-none">Cut-off:</span>
+                  <select id="filter-cutoff" onchange="onFilterChange()" class="text-xs font-bold text-slate-800 bg-transparent outline-none cursor-pointer pr-1">
+                    <!-- Diisi dinamis JS -->
+                  </select>
+                </div>
+              </div>
+
+              <!-- 2. Filter Wilayah -->
+              <div class="flex items-center gap-2 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl px-3 py-2 shadow-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-[#0E2A63] shrink-0"></i>
+                <select id="filter-wilayah" onchange="onFilterChange()" class="text-xs font-bold text-slate-800 bg-transparent outline-none cursor-pointer pr-1">
+                  <option value="ALL">Seluruh Wilayah</option>
+                  <option value="Kota Gorontalo">Kota Gorontalo</option>
+                  <option value="Kab. Gorontalo">Kab. Gorontalo</option>
+                  <option value="Kab. Pohuwato">Kab. Pohuwato</option>
+                  <option value="Kab. Boalemo">Kab. Boalemo</option>
+                  <option value="Kab. Bone Bolango">Kab. Bone Bolango</option>
+                  <option value="Kab. Gorontalo Utara">Kab. Gorontalo Utara</option>
+                </select>
+              </div>
+
+              <!-- 3. User Pill Admin & Logout -->
+              <div class="flex items-center gap-2 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl pl-2.5 pr-1.5 py-1.5 shadow-sm">
+                <div class="w-6 h-6 rounded-full bg-[#0E2A63] text-white flex items-center justify-center font-bold text-[11px] shrink-0" id="user-avatar">A</div>
+                <span id="user-display-name" class="text-xs font-bold text-slate-800 max-w-[110px] truncate">Admin</span>
+                <button type="button" onclick="logout()" title="Keluar" class="p-1 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition">
+                  <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- AREA SCROLLABLE KONTEN -->
+        <main id="main-scroll" class="flex-1 overflow-y-auto sitagih-scroll p-4 sm:p-5 space-y-4 bg-[#EEF3F9]">
+
+          <!-- ==================== VIEW 1: RINGKASAN EKSEKUTIF ==================== -->
+          <section id="view-ringkasan" class="app-view space-y-4 animate-fade-in">
+
+            <!-- 4 KARTU KPI (SESUAI DESAIN FOTO) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <!-- KPI 1: Unit -->
+              <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200/80 pt-4 px-4 pb-0 relative overflow-hidden flex flex-col justify-between">
+                <div class="flex items-center gap-3.5 relative z-10">
+                  <div class="w-13 h-13 rounded-full bg-[#0D6EFD] text-white flex items-center justify-center shadow-md shrink-0">
+                    <i data-lucide="car" class="w-6 h-6"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p id="kpi-unit" class="text-2xl font-extrabold text-[#0B2253] tabular-nums leading-tight">0</p>
+                    <p class="text-xs font-bold text-slate-700 mt-0.5">Unit Kendaraan</p>
+                    <p id="kpi-unit-sub" class="text-[11px] font-bold text-emerald-600 mt-0.5 truncate">▲ 6 Kab/Kota Lengkap</p>
+                  </div>
+                </div>
+                <svg class="w-[calc(100%+2rem)] -mx-4 h-8 mt-2 block" viewBox="0 0 220 34" preserveAspectRatio="none">
+                  <path d="M0,28 Q35,14 70,22 T140,14 T185,18 L220,6 L220,34 L0,34 Z" fill="#0D6EFD" fill-opacity="0.16"/>
+                  <path d="M0,28 Q35,14 70,22 T140,14 T185,18 L220,6" fill="none" stroke="#0D6EFD" stroke-width="2.2"/>
+                </svg>
+              </div>
+
+              <!-- KPI 2: Pokok PKB -->
+              <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200/80 pt-4 px-4 pb-0 relative overflow-hidden flex flex-col justify-between">
+                <div class="flex items-center gap-3.5 relative z-10">
+                  <div class="w-13 h-13 rounded-full bg-[#1EA358] text-white flex items-center justify-center shadow-md shrink-0">
+                    <i data-lucide="coins" class="w-6 h-6"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p id="kpi-pokok" class="text-2xl font-extrabold text-[#0B2253] tabular-nums leading-tight">Rp0</p>
+                    <p class="text-xs font-bold text-slate-700 mt-0.5">Pokok PKB</p>
+                    <p id="kpi-pokok-full" class="text-[11px] font-bold text-emerald-600 mt-0.5 tabular-nums truncate">Rp0</p>
+                  </div>
+                </div>
+                <svg class="w-[calc(100%+2rem)] -mx-4 h-8 mt-2 block" viewBox="0 0 220 34" preserveAspectRatio="none">
+                  <path d="M0,24 Q40,20 80,14 T155,18 L220,5 L220,34 L0,34 Z" fill="#1EA358" fill-opacity="0.16"/>
+                  <path d="M0,24 Q40,20 80,14 T155,18 L220,5" fill="none" stroke="#1EA358" stroke-width="2.2"/>
+                </svg>
+              </div>
+
+              <!-- KPI 3: Denda PKB -->
+              <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200/80 pt-4 px-4 pb-0 relative overflow-hidden flex flex-col justify-between">
+                <div class="flex items-center gap-3.5 relative z-10">
+                  <div class="w-13 h-13 rounded-full bg-[#F98C26] text-white flex items-center justify-center shadow-md shrink-0">
+                    <i data-lucide="file-text" class="w-6 h-6"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p id="kpi-denda" class="text-2xl font-extrabold text-[#0B2253] tabular-nums leading-tight">Rp0</p>
+                    <p class="text-xs font-bold text-slate-700 mt-0.5">Denda PKB</p>
+                    <p id="kpi-denda-full" class="text-[11px] font-bold text-emerald-600 mt-0.5 tabular-nums truncate">Rp0</p>
+                  </div>
+                </div>
+                <svg class="w-[calc(100%+2rem)] -mx-4 h-8 mt-2 block" viewBox="0 0 220 34" preserveAspectRatio="none">
+                  <path d="M0,26 Q45,14 90,22 T165,12 L220,7 L220,34 L0,34 Z" fill="#F98C26" fill-opacity="0.16"/>
+                  <path d="M0,26 Q45,14 90,22 T165,12 L220,7" fill="none" stroke="#F98C26" stroke-width="2.2"/>
+                </svg>
+              </div>
+
+              <!-- KPI 4: Total Pokok + Denda -->
+              <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200/80 pt-4 px-4 pb-0 relative overflow-hidden flex flex-col justify-between">
+                <div class="flex items-center gap-3.5 relative z-10">
+                  <div class="w-13 h-13 rounded-full bg-[#7E57C2] text-white flex items-center justify-center shadow-md shrink-0 font-extrabold text-sm">
+                    Rp
+                  </div>
+                  <div class="min-w-0">
+                    <p id="kpi-total" class="text-2xl font-extrabold text-[#0B2253] tabular-nums leading-tight">Rp0</p>
+                    <p class="text-xs font-bold text-slate-700 mt-0.5">Total Pokok + Denda</p>
+                    <p id="kpi-total-full" class="text-[11px] font-bold text-emerald-600 mt-0.5 tabular-nums truncate">Rp0</p>
+                  </div>
+                </div>
+                <svg class="w-[calc(100%+2rem)] -mx-4 h-8 mt-2 block" viewBox="0 0 220 34" preserveAspectRatio="none">
+                  <path d="M0,22 Q50,28 100,16 T170,18 L220,6 L220,34 L0,34 Z" fill="#7E57C2" fill-opacity="0.16"/>
+                  <path d="M0,22 Q50,28 100,16 T170,18 L220,6" fill="none" stroke="#7E57C2" stroke-width="2.2"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- INFO BANNER -->
+            <div class="bg-gradient-to-r from-[#EBF4FF] to-[#F6FAFF] border border-blue-200/90 rounded-xl px-4 py-2.5 flex items-start sm:items-center gap-3 text-[#0E2A63] shadow-xs">
+              <div class="w-7 h-7 rounded-full bg-[#0D6EFD] text-white flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 font-bold text-xs shadow-xs">
+                i
+              </div>
+              <p id="info-banner-text" class="text-xs sm:text-sm font-semibold leading-snug">
+                Data di atas merupakan agregasi lengkap dari seluruh 6 (enam) Kabupaten/Kota di Provinsi Gorontalo, termasuk Kabupaten Gorontalo Utara yang telah tersedia lengkap dalam data.
+              </p>
+            </div>
+
+            <!-- BARIS GRAFIK (2 KOLOM) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <!-- Grafik 1: Komposisi Kategori Tunggakan -->
+              <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col">
+                <div class="panel-header-navy px-4 py-2.5 flex items-center justify-between text-white">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="bar-chart-2" class="w-4 h-4 text-blue-200"></i>
+                    <h3 class="text-sm font-bold">Komposisi Kendaraan Berdasarkan Kategori Tunggakan</h3>
+                  </div>
+                </div>
+                <div class="p-4 flex-1 min-h-[260px] relative">
+                  <canvas id="chart-kategori"></canvas>
+                </div>
+              </div>
+
+              <!-- Grafik 2: Perbandingan per Kabupaten/Kota -->
+              <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col">
+                <div class="panel-header-navy px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-blue-200"></i>
+                    <h3 class="text-sm font-bold">Perbandingan Tunggakan per Kabupaten/Kota</h3>
+                  </div>
+                  <div class="inline-flex rounded-lg bg-white/10 p-0.5 text-[11px] font-bold">
+                    <button type="button" id="toggle-kab-unit" onclick="setKabChartMode('unit')" class="px-2.5 py-0.5 rounded-md bg-blue-500 text-white transition">Unit</button>
+                    <button type="button" id="toggle-kab-rp" onclick="setKabChartMode('rp')" class="px-2.5 py-0.5 rounded-md text-blue-100 hover:text-white transition">Rupiah</button>
+                  </div>
+                </div>
+                <div class="p-4 flex-1 min-h-[260px] relative">
+                  <canvas id="chart-kabupaten"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- BARIS BAWAH: TABEL REKAP WILAYAH + PERHATIAN PIMPINAN -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <!-- Tabel Rekapitulasi Wilayah -->
+              <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col">
+                <div class="panel-header-navy px-4 py-2.5 flex items-center justify-between text-white">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="list" class="w-4 h-4 text-blue-200"></i>
+                    <h3 class="text-sm font-bold">Rekapitulasi Wilayah</h3>
+                  </div>
+                  <span class="text-[10px] font-semibold text-blue-200">Klik baris untuk filter</span>
+                </div>
+                <div class="overflow-x-auto flex-1">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-blue-50 text-[#0E2A63] text-xs font-bold border-b border-slate-200">
+                        <th class="py-2.5 px-3.5">Wilayah</th>
+                        <th class="py-2.5 px-3 text-right">Jumlah Kendaraan</th>
+                        <th class="py-2.5 px-3 text-right">Pokok PKB</th>
+                        <th class="py-2.5 px-3 text-right">Denda</th>
+                        <th class="py-2.5 px-3.5 text-right">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody-rekap-wilayah" class="divide-y divide-slate-200 text-xs sm:text-sm tabular-nums"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Panel Perhatian Pimpinan -->
+              <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col">
+                <div class="panel-header-navy px-4 py-2.5 flex items-center gap-2 text-white">
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
+                  <h3 class="text-sm font-bold">Perhatian Pimpinan</h3>
+                </div>
+                <div id="alerts-container" class="p-4 space-y-3 flex-1"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== VIEW BARU: DATA TUNGGAKAN (EDIT, SIMPAN & HAPUS) ==================== -->
+          <section id="view-data" class="app-view hidden space-y-4 animate-fade-in">
+            <!-- Tab Switcher Kategori vs Kecamatan -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex rounded-xl bg-slate-100 p-1 gap-1">
+                <button type="button" id="tab-data-kategori" onclick="switchDataTab('kategori')"
+                  class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-[#0E2A63] text-white shadow-xs flex items-center gap-2">
+                  <i data-lucide="layers" class="w-4 h-4"></i>
+                  <span>Data Kategori Tunggakan</span>
+                </button>
+                <button type="button" id="tab-data-kecamatan" onclick="switchDataTab('kecamatan')"
+                  class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-2">
+                  <i data-lucide="map-pinned" class="w-4 h-4"></i>
+                  <span>Data per Kecamatan</span>
+                </button>
+              </div>
+              <div class="text-xs font-semibold text-slate-500 px-2">
+                Perubahan data langsung memperbarui Dashboard, Grafik &amp; Laporan.
+              </div>
+            </div>
+
+            <!-- PANEL 1: CRUD DATA KATEGORI TUNGGAKAN -->
+            <div id="panel-data-kategori" class="space-y-4">
+              <!-- Form Tambah / Edit Kategori -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="panel-header-navy px-4 py-2.5 flex items-center justify-between text-white">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="edit-3" class="w-4 h-4 text-amber-400"></i>
+                    <h3 id="form-data-kat-title" class="text-sm font-bold">Tambah / Edit Data Kategori Tunggakan</h3>
+                  </div>
+                  <span id="badge-edit-kat" class="hidden text-[11px] font-bold bg-amber-400 text-[#0B2253] px-2.5 py-0.5 rounded-full">Mode Edit</span>
+                </div>
+                <form id="form-data-kategori" onsubmit="submitDataKategori(event)" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  <input type="hidden" id="dk-id" value="" />
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Cut-off</label>
+                    <input id="dk-tanggal" type="date" required value="2026-11-06" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kabupaten/Kota</label>
+                    <select id="dk-wilayah" required class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600">
+                      <option value="Kota Gorontalo">Kota Gorontalo</option>
+                      <option value="Kab. Gorontalo">Kab. Gorontalo</option>
+                      <option value="Kab. Pohuwato">Kab. Pohuwato</option>
+                      <option value="Kab. Boalemo">Kab. Boalemo</option>
+                      <option value="Kab. Bone Bolango">Kab. Bone Bolango</option>
+                      <option value="Kab. Gorontalo Utara">Kab. Gorontalo Utara</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Tunggakan</label>
+                    <select id="dk-kategori" required class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600">
+                      <option value="Ringan (1 s/d 5 Tahun)">Ringan (1 s/d 5 Tahun)</option>
+                      <option value="Sedang (> 5 s/d 10 Tahun)">Sedang (&gt; 5 s/d 10 Tahun)</option>
+                      <option value="Berat (> 10 s/d 20 Tahun)">Berat (&gt; 10 s/d 20 Tahun)</option>
+                      <option value="Sangat Berat (> 20 Tahun)">Sangat Berat (&gt; 20 Tahun)</option>
+                      <option value="Kurang dari 1 Tahun (< 1 Thn)">Kurang dari 1 Tahun (&lt; 1 Thn)</option>
+                      <option value="Belum Jatuh Tempo (< 0 Thn)">Belum Jatuh Tempo (&lt; 0 Thn)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Unit Kendaraan</label>
+                    <input id="dk-unit" type="number" min="0" required placeholder="0" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pokok PKB (Rp)</label>
+                    <input id="dk-pokok" type="number" min="0" required placeholder="0" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Denda PKB (Rp)</label>
+                    <input id="dk-denda" type="number" min="0" required placeholder="0" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600 tabular-nums" />
+                  </div>
+                  <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-end gap-2 pt-1">
+                    <button type="button" id="btn-cancel-dk" onclick="resetFormDataKategori()" class="hidden px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+                      Batal Edit
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0D6EFD] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+                      <i data-lucide="save" class="w-4 h-4"></i>
+                      <span id="btn-save-dk-label">Simpan Data</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Tabel Kelola Data Kategori -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="panel-header-navy px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="table-2" class="w-4 h-4 text-amber-400"></i>
+                    <h3 class="text-sm font-bold">Daftar Data Kategori Tunggakan</h3>
+                  </div>
+                  <span id="data-kat-count" class="text-xs font-bold bg-white/15 px-2.5 py-0.5 rounded-lg">0 Baris</span>
+                </div>
+                <div class="p-3.5 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="search-data-kat" type="text" oninput="renderDataKategoriTable()" placeholder="Cari wilayah atau kategori..."
+                      class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+                  </div>
+                  <select id="filter-data-kat-wil" onchange="renderDataKategoriTable()"
+                    class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl outline-none focus:border-blue-600 font-medium">
+                    <option value="ALL">Semua Kabupaten/Kota</option>
+                    <option value="Kota Gorontalo">Kota Gorontalo</option>
+                    <option value="Kab. Gorontalo">Kab. Gorontalo</option>
+                    <option value="Kab. Pohuwato">Kab. Pohuwato</option>
+                    <option value="Kab. Boalemo">Kab. Boalemo</option>
+                    <option value="Kab. Bone Bolango">Kab. Bone Bolango</option>
+                    <option value="Kab. Gorontalo Utara">Kab. Gorontalo Utara</option>
+                  </select>
+                </div>
+                <div class="overflow-x-auto max-h-[440px] sitagih-scroll">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="sticky top-0 z-10">
+                      <tr class="bg-blue-50 text-[#0E2A63] text-[11px] font-bold border-b border-slate-200">
+                        <th class="py-3 px-3">Cut-off</th>
+                        <th class="py-3 px-3">Kabupaten/Kota</th>
+                        <th class="py-3 px-3">Kategori</th>
+                        <th class="py-3 px-3 text-right">Unit</th>
+                        <th class="py-3 px-3 text-right">Pokok PKB (Rp)</th>
+                        <th class="py-3 px-3 text-right">Denda PKB (Rp)</th>
+                        <th class="py-3 px-3 text-right">Total (Rp)</th>
+                        <th class="py-3 px-3 text-center">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody-data-kategori" class="divide-y divide-slate-200 text-xs tabular-nums"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 2: CRUD DATA KECAMATAN -->
+            <div id="panel-data-kecamatan" class="hidden space-y-4">
+              <!-- Form Tambah / Edit Kecamatan -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="panel-header-navy px-4 py-2.5 flex items-center justify-between text-white">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="edit-3" class="w-4 h-4 text-amber-400"></i>
+                    <h3 id="form-data-kec-title" class="text-sm font-bold">Tambah / Edit Data Tunggakan Kecamatan</h3>
+                  </div>
+                  <span id="badge-edit-kec" class="hidden text-[11px] font-bold bg-amber-400 text-[#0B2253] px-2.5 py-0.5 rounded-full">Mode Edit</span>
+                </div>
+                <form id="form-data-kecamatan" onsubmit="submitDataKecamatan(event)" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  <input type="hidden" id="dkec-id" value="" />
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Cut-off</label>
+                    <input id="dkec-tanggal" type="date" required value="2026-11-06" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kabupaten/Kota</label>
+                    <select id="dkec-wilayah" required class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600">
+                      <option value="Kota Gorontalo">Kota Gorontalo</option>
+                      <option value="Kab. Gorontalo">Kab. Gorontalo</option>
+                      <option value="Kab. Pohuwato">Kab. Pohuwato</option>
+                      <option value="Kab. Boalemo">Kab. Boalemo</option>
+                      <option value="Kab. Bone Bolango">Kab. Bone Bolango</option>
+                      <option value="Kab. Gorontalo Utara">Kab. Gorontalo Utara</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kecamatan</label>
+                    <input id="dkec-nama" type="text" required placeholder="Contoh: KOTA TENGAH" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600 uppercase" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Ringan (Unit)</label>
+                    <input id="dkec-ru" type="number" min="0" required placeholder="0" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Ringan (Rp)</label>
+                    <input id="dkec-rrp" type="number" min="0" required placeholder="0" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Sedang (Unit)</label>
+                    <input id="dkec-su" type="number" min="0" required placeholder="0" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Sedang (Rp)</label>
+                    <input id="dkec-srp" type="number" min="0" required placeholder="0" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Berat (Unit)</label>
+                    <input id="dkec-bu" type="number" min="0" required placeholder="0" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Berat (Rp)</label>
+                    <input id="dkec-brp" type="number" min="0" required placeholder="0" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600 tabular-nums" />
+                  </div>
+                  <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-end gap-2 pt-1">
+                    <button type="button" id="btn-cancel-dkec" onclick="resetFormDataKecamatan()" class="hidden px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+                      Batal Edit
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0D6EFD] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+                      <i data-lucide="save" class="w-4 h-4"></i>
+                      <span id="btn-save-dkec-label">Simpan Data Kecamatan</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Tabel Kelola Data Kecamatan -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="panel-header-navy px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="table-2" class="w-4 h-4 text-amber-400"></i>
+                    <h3 class="text-sm font-bold">Daftar Data Tunggakan Kecamatan</h3>
+                  </div>
+                  <span id="data-kec-count" class="text-xs font-bold bg-white/15 px-2.5 py-0.5 rounded-lg">0 Baris</span>
+                </div>
+                <div class="p-3.5 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="search-data-kec" type="text" oninput="renderDataKecamatanTable()" placeholder="Cari nama kecamatan..."
+                      class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+                  </div>
+                  <select id="filter-data-kec-wil" onchange="renderDataKecamatanTable()"
+                    class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl outline-none focus:border-blue-600 font-medium">
+                    <option value="ALL">Semua Kabupaten/Kota</option>
+                    <option value="Kota Gorontalo">Kota Gorontalo</option>
+                    <option value="Kab. Gorontalo">Kab. Gorontalo</option>
+                    <option value="Kab. Pohuwato">Kab. Pohuwato</option>
+                    <option value="Kab. Boalemo">Kab. Boalemo</option>
+                    <option value="Kab. Bone Bolango">Kab. Bone Bolango</option>
+                    <option value="Kab. Gorontalo Utara">Kab. Gorontalo Utara</option>
+                  </select>
+                </div>
+                <div class="overflow-x-auto max-h-[440px] sitagih-scroll">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="sticky top-0 z-10">
+                      <tr class="bg-blue-50 text-[#0E2A63] text-[11px] font-bold border-b border-slate-200">
+                        <th class="py-3 px-3">Kab/Kota</th>
+                        <th class="py-3 px-3">Kecamatan</th>
+                        <th class="py-3 px-3 text-right">Ringan (U / Rp)</th>
+                        <th class="py-3 px-3 text-right">Sedang (U / Rp)</th>
+                        <th class="py-3 px-3 text-right">Berat (U / Rp)</th>
+                        <th class="py-3 px-3 text-right">Total 3 Kat (Rp)</th>
+                        <th class="py-3 px-3 text-center">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody-data-kecamatan" class="divide-y divide-slate-200 text-xs tabular-nums"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== VIEW 2: ANALISIS KATEGORI ==================== -->
+          <section id="view-kategori" class="app-view hidden space-y-4 animate-fade-in">
+            <!-- 4 Kartu Kategori Utama -->
+            <div id="kategori-cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <!-- Diisi JS -->
+            </div>
+
+            <!-- Grafik Nominal Rupiah per Kategori -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+              <div class="panel-header-navy px-4 py-2.5 flex items-center gap-2 text-white">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-400"></i>
+                <h3 class="text-sm font-bold">Perbandingan Nilai Tunggakan (Rp) Berdasarkan Kategori</h3>
+              </div>
+              <div class="p-4 h-[300px] relative">
+                <canvas id="chart-kategori-rp"></canvas>
+              </div>
+            </div>
+
+            <!-- Tabel Lengkap Kategori -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+              <div class="panel-header-navy px-4 py-2.5 flex items-center gap-2 text-white">
+                <i data-lucide="list-checks" class="w-4 h-4 text-amber-400"></i>
+                <h3 class="text-sm font-bold">Rincian Lengkap Seluruh Kategori Tunggakan</h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-blue-50 text-[#0E2A63] text-xs font-bold border-b border-slate-200">
+                      <th class="py-3 px-4">Kategori Tunggakan</th>
+                      <th class="py-3 px-4 text-right">Jumlah Unit</th>
+                      <th class="py-3 px-4 text-right">Persentase</th>
+                      <th class="py-3 px-4 text-right">Pokok PKB (Rp)</th>
+                      <th class="py-3 px-4 text-right">Denda PKB (Rp)</th>
+                      <th class="py-3 px-4 text-right">Total Keseluruhan (Rp)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-kategori-detail" class="divide-y divide-slate-200 text-xs sm:text-sm tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== VIEW 3: KABUPATEN/KOTA ==================== -->
+          <section id="view-wilayah" class="app-view hidden space-y-4 animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+              <div class="panel-header-navy px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
+                  <h3 class="text-sm font-bold">Peringkat Wilayah Kabupaten/Kota</h3>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="text-blue-200">Urutkan:</span>
+                  <select id="sort-wilayah" onchange="renderWilayahView()" class="bg-white/15 border border-white/20 text-white rounded-lg px-2.5 py-1 text-xs font-bold outline-none cursor-pointer">
+                    <option value="total" class="text-slate-900">Nilai Tunggakan Tertinggi</option>
+                    <option value="unit" class="text-slate-900">Jumlah Kendaraan Tertinggi</option>
+                    <option value="denda" class="text-slate-900">Denda Tertinggi</option>
+                  </select>
+                </div>
+              </div>
+              <div class="p-4 h-[290px] relative">
+                <canvas id="chart-ranking-wilayah"></canvas>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+              <div class="panel-header-navy px-4 py-2.5 flex items-center gap-2 text-white">
+                <i data-lucide="landmark" class="w-4 h-4 text-amber-400"></i>
+                <h3 class="text-sm font-bold">Tabel Perbandingan Detail per Daerah</h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-blue-50 text-[#0E2A63] text-xs font-bold border-b border-slate-200">
+                      <th class="py-3 px-3 text-center">Peringkat</th>
+                      <th class="py-3 px-3">Kabupaten/Kota</th>
+                      <th class="py-3 px-3 text-right">Jumlah Unit</th>
+                      <th class="py-3 px-3 text-right">Porsi Unit</th>
+                      <th class="py-3 px-3 text-right">Pokok PKB (Rp)</th>
+                      <th class="py-3 px-3 text-right">Denda (Rp)</th>
+                      <th class="py-3 px-3 text-right">Total (Rp)</th>
+                      <th class="py-3 px-3 text-center">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-wilayah-ranking" class="divide-y divide-slate-200 text-xs sm:text-sm tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== VIEW 4: KECAMATAN ==================== -->
+          <section id="view-kecamatan" class="app-view hidden space-y-4 animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+              <div class="panel-header-navy px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-white">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="map-pinned" class="w-4 h-4 text-amber-400"></i>
+                  <h3 class="text-sm font-bold">Rekapitulasi Tunggakan Berdasarkan Kecamatan (Ringan, Sedang, Berat)</h3>
+                </div>
+                <span id="kec-count-badge" class="text-xs font-bold bg-white/15 px-2.5 py-1 rounded-lg">101 Kecamatan</span>
+              </div>
+
+              <!-- Filter Bar Kecamatan -->
+              <div class="p-4 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="relative">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input id="search-kecamatan" type="text" oninput="renderKecamatanView()" placeholder="Cari nama kecamatan..."
+                    class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+                </div>
+                <select id="filter-kec-wilayah" onchange="renderKecamatanView()"
+                  class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl outline-none focus:border-blue-600 font-medium">
+                  <option value="ALL">Semua Kabupaten/Kota</option>
+                  <option value="Kota Gorontalo">Kota Gorontalo</option>
+                  <option value="Kab. Gorontalo">Kab. Gorontalo</option>
+                  <option value="Kab. Pohuwato">Kab. Pohuwato</option>
+                  <option value="Kab. Boalemo">Kab. Boalemo</option>
+                  <option value="Kab. Bone Bolango">Kab. Bone Bolango</option>
+                  <option value="Kab. Gorontalo Utara">Kab. Gorontalo Utara</option>
+                </select>
+                <select id="sort-kecamatan" onchange="renderKecamatanView()"
+                  class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl outline-none focus:border-blue-600 font-medium">
+                  <option value="t_rp">Urutkan: Total Rupiah Tertinggi</option>
+                  <option value="t_u">Urutkan: Total Unit Tertinggi</option>
+                  <option value="name">Urutkan: Nama Kecamatan (A-Z)</option>
+                </select>
+              </div>
+
+              <!-- Tabel Kecamatan -->
+              <div class="overflow-x-auto max-h-[520px] sitagih-scroll">
+                <table class="w-full text-left border-collapse">
+                  <thead class="sticky top-0 z-10">
+                    <tr class="bg-blue-50 text-[#0E2A63] text-[11px] font-bold border-b border-slate-200">
+                      <th class="py-3 px-3">No</th>
+                      <th class="py-3 px-3">Kab/Kota</th>
+                      <th class="py-3 px-3">Kecamatan</th>
+                      <th class="py-3 px-3 text-right">Ringan (Unit)</th>
+                      <th class="py-3 px-3 text-right">Ringan (Rp)</th>
+                      <th class="py-3 px-3 text-right">Sedang (Unit)</th>
+                      <th class="py-3 px-3 text-right">Sedang (Rp)</th>
+                      <th class="py-3 px-3 text-right">Berat (Unit)</th>
+                      <th class="py-3 px-3 text-right">Berat (Rp)</th>
+                      <th class="py-3 px-3 text-right bg-blue-100/70">Total 3 Kat (Unit)</th>
+                      <th class="py-3 px-3 text-right bg-blue-100/70">Total 3 Kat (Rp)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-kecamatan" class="divide-y divide-slate-200 text-xs tabular-nums"></tbody>
+                  <tfoot id="tfoot-kecamatan" class="sticky bottom-0 bg-[#0E2A63] text-white text-xs font-bold tabular-nums"></tfoot>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== VIEW 5: LAPORAN (PDF & EXCEL) ==================== -->
+          <section id="view-laporan" class="app-view hidden space-y-4 animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+              <div class="panel-header-navy px-4 py-2.5 flex items-center gap-2 text-white">
+                <i data-lucide="printer" class="w-4 h-4 text-amber-400"></i>
+                <h3 class="text-sm font-bold">Pusat Cetak & Ekspor Laporan Resmi (PDF & Excel)</h3>
+              </div>
+              <div class="p-5 sm:p-6 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Jenis Laporan</label>
+                    <select id="report-type" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl font-semibold outline-none focus:border-blue-600">
+                      <option value="lengkap">Laporan Lengkap (Wilayah + Kategori + Kecamatan)</option>
+                      <option value="ringkasan">Ringkasan Eksekutif & Rekap Wilayah</option>
+                      <option value="kategori">Rekapitulasi Kategori Tunggakan</option>
+                      <option value="kecamatan">Rekapitulasi per Kecamatan</option>
+                    </select>
+                  </div>
+                  <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 flex flex-col justify-center">
+                    <p class="text-xs font-bold text-blue-900">Filter Aktif Saat Ini:</p>
+                    <p id="report-active-filter" class="text-xs text-blue-800 mt-1 font-medium">Cut-off: 6 November 2026 | Wilayah: Seluruh Wilayah (6 Kab/Kota)</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <!-- Tombol PDF -->
+                  <button type="button" onclick="exportPDF()"
+                    class="flex items-center justify-center gap-3 p-4 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-md hover:shadow-lg transition">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                      <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-left">
+                      <p class="text-sm font-extrabold">Cetak / Unduh PDF</p>
+                      <p class="text-[11px] font-normal text-red-100">Format resmi ber-kop BAPENDA Provinsi Gorontalo</p>
+                    </div>
+                  </button>
+
+                  <!-- Tombol Excel -->
+                  <button type="button" onclick="exportExcel()"
+                    class="flex items-center justify-center gap-3 p-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md hover:shadow-lg transition">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                      <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-left">
+                      <p class="text-sm font-extrabold">Export Excel (.xlsx)</p>
+                      <p class="text-[11px] font-normal text-emerald-100">Multi-sheet (Wilayah, Kategori & Kecamatan)</p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== VIEW 6: PENGATURAN (ADMIN) ==================== -->
+          <section id="view-pengaturan" class="app-view hidden space-y-4 animate-fade-in">
+            <div id="admin-panel" class="space-y-4">
+              <!-- 1. Form Input / Update Data Kategori -->
+              <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="panel-header-navy px-4 py-2.5 flex items-center gap-2 text-white">
+                  <i data-lucide="database" class="w-4 h-4 text-amber-400"></i>
+                  <h3 class="text-sm font-bold">Tambah / Update Data Kategori Tunggakan</h3>
+                </div>
+                <form id="form-save-kategori" onsubmit="handleSaveKategori(event)" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Cut-off</label>
+                    <input id="inp-kat-tgl" type="date" required value="2026-11-06" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kabupaten/Kota</label>
+                    <select id="inp-kat-wil" required class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600">
+                      <option value="Kota Gorontalo">Kota Gorontalo</option>
+                      <option value="Kab. Gorontalo">Kab. Gorontalo</option>
+                      <option value="Kab. Pohuwato">Kab. Pohuwato</option>
+                      <option value="Kab. Boalemo">Kab. Boalemo</option>
+                      <option value="Kab. Bone Bolango">Kab. Bone Bolango</option>
+                      <option value="Kab. Gorontalo Utara">Kab. Gorontalo Utara</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Tunggakan</label>
+                    <select id="inp-kat-nama" required class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600">
+                      <option value="Ringan (1 s/d 5 Tahun)">Ringan (1 s/d 5 Tahun)</option>
+                      <option value="Sedang (> 5 s/d 10 Tahun)">Sedang (> 5 s/d 10 Tahun)</option>
+                      <option value="Berat (> 10 s/d 20 Tahun)">Berat (> 10 s/d 20 Tahun)</option>
+                      <option value="Sangat Berat (> 20 Tahun)">Sangat Berat (> 20 Tahun)</option>
+                      <option value="Kurang dari 1 Tahun (< 1 Thn)">Kurang dari 1 Tahun (< 1 Thn)</option>
+                      <option value="Belum Jatuh Tempo (< 0 Thn)">Belum Jatuh Tempo (< 0 Thn)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Unit Kendaraan</label>
+                    <input id="inp-kat-unit" type="number" min="0" required placeholder="Contoh: 12500" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pokok PKB (Rp)</label>
+                    <input id="inp-kat-pokok" type="number" min="0" required placeholder="Contoh: 3500000000" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Denda PKB (Rp)</label>
+                    <input id="inp-kat-denda" type="number" min="0" required placeholder="Contoh: 55000000" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+                  </div>
+                  <div class="sm:col-span-2 lg:col-span-3 flex justify-end">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0D6EFD] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+                      <i data-lucide="save" class="w-4 h-4"></i>
+                      <span>Simpan Data Tunggakan</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- 2. Kelola Perhatian Pimpinan & Kelola Admin -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- Kelola Alert -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                  <div class="panel-header-navy px-4 py-2.5 flex items-center gap-2 text-white">
+                    <i data-lucide="bell" class="w-4 h-4 text-amber-400"></i>
+                    <h3 class="text-sm font-bold">Kelola Catatan Perhatian Pimpinan</h3>
+                  </div>
+                  <div class="p-4 space-y-4">
+                    <form onsubmit="handleSaveAlert(event)" class="space-y-3">
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <select id="inp-alert-type" class="px-3 py-2 text-xs border border-slate-300 rounded-xl font-semibold">
+                          <option value="danger">Merah (Penting)</option>
+                          <option value="info">Biru (Informasi)</option>
+                          <option value="success">Hijau (Selesai/Valid)</option>
+                        </select>
+                        <input id="inp-alert-judul" type="text" required placeholder="Judul perhatian..." class="sm:col-span-2 px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+                      </div>
+                      <div class="flex gap-2">
+                        <input id="inp-alert-desk" type="text" required placeholder="Deskripsi singkat..." class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-[#0E2A63] hover:bg-[#173B82] text-white text-xs font-bold shrink-0">Tambah</button>
+                      </div>
+                    </form>
+                    <div id="admin-alert-list" class="space-y-2 max-h-60 overflow-y-auto sitagih-scroll"></div>
+                  </div>
+                </div>
+
+                <!-- Kelola Akun Admin -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                  <div class="panel-header-navy px-4 py-2.5 flex items-center gap-2 text-white">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
+                    <h3 class="text-sm font-bold">Kelola Akun Administrator</h3>
+                  </div>
+                  <div class="p-4 space-y-4">
+                    <form onsubmit="handleSaveUser(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <input id="inp-usr-username" type="text" required placeholder="Username admin baru" class="px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+                      <input id="inp-usr-password" type="password" required placeholder="Password" class="px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+                      <input id="inp-usr-nama" type="text" required placeholder="Nama Lengkap Admin" class="px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+                      <button type="submit" class="px-4 py-2 rounded-xl bg-[#0E2A63] hover:bg-[#173B82] text-white text-xs font-bold">Simpan Admin</button>
+                    </form>
+                    <div id="admin-user-list" class="space-y-2 max-h-60 overflow-y-auto sitagih-scroll"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- FOOTER INSTITUSIONAL FULL-WIDTH (SESUAI REFERENSI FOTO) -->
+    <footer class="footer-navy shrink-0 relative overflow-hidden px-4 sm:px-6 py-2.5 text-white border-t-2 border-amber-400/80 z-30">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 relative z-10">
+        <div class="hidden lg:block w-44"></div>
+        <div class="flex items-center gap-3">
+          <span class="hidden md:block w-14 h-0.5 bg-gradient-to-r from-transparent to-amber-400"></span>
+          <i data-lucide="trending-up" class="w-4 h-4 text-white shrink-0"></i>
+          <span class="text-xs sm:text-base font-bold italic text-amber-400 tracking-wide">Transformasi Pendapatan Kemandirian Daerah</span>
+          <span class="hidden md:block w-14 h-0.5 bg-gradient-to-l from-transparent to-amber-400"></span>
+        </div>
+        <p class="text-xs font-semibold text-blue-100 shrink-0">BAPENDA Provinsi Gorontalo &nbsp;|&nbsp; 2026</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS (CUSTOM MODAL TANPA confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-[100001] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+      <div class="px-5 py-4 bg-red-50 border-b border-red-100 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h4 id="confirm-modal-title" class="text-sm font-extrabold text-red-900">Hapus Data?</h4>
+          <p class="text-[11px] text-red-700 font-medium">Tindakan ini akan memperbarui ringkasan dashboard.</p>
+        </div>
+      </div>
+      <div class="p-5">
+        <p id="confirm-modal-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+        <div class="mt-5 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+            Batal
+          </button>
+          <button type="button" id="confirm-modal-yes" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition">
+            Ya, Hapus Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[100000] hidden max-w-sm bg-[#0E2A63] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center gap-3 text-xs sm:text-sm font-semibold animate-fade-in">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400 shrink-0"></i>
+    <span id="toast-message">Berhasil.</span>
+  </div>
+</div>
+
+<script>
+// KONFIGURASI APLIKASI
+// UBAH IS_PREVIEW KE false JIKA AKAN DI-DEPLOY KE BLOGGER
+const IS_PREVIEW = false; // Set default true untuk Canvas
+const GAS_URL = "https://script.google.com/macros/s/AKfycbzuIpezbPTciDh2fZNwna0nL6ibRRUnoxa9LA-djoOcPng19VK3CGyyof1Q36Q-eHs1dw/exec";
+
+// ==================== DATA AKTUAL 6 KAB/KOTA (CUT-OFF 6 NOVEMBER 2026) ====================
+const RAW_KATEGORI_20261106 = [
+  ["Kota Gorontalo","Ringan (1 s/d 5 Tahun)",26083,10291243064,199863886,10491106950],
+  ["Kota Gorontalo","Sedang (> 5 s/d 10 Tahun)",24720,6811565462,141071826,6952637288],
+  ["Kota Gorontalo","Berat (> 10 s/d 20 Tahun)",33260,6381399529,376078600,6757478129],
+  ["Kota Gorontalo","Sangat Berat (> 20 Tahun)",3455,16868390,3309700,20178090],
+  ["Kota Gorontalo","Kurang dari 1 Tahun (< 1 Thn)",19065,7980086449,87900158,8067986607],
+  ["Kota Gorontalo","Belum Jatuh Tempo (< 0 Thn)",49718,23379214645,125243210,23504457855],
+  ["Kota Gorontalo","Tanggal Tidak Valid",1,123000,0,123000],
+  ["Kab. Gorontalo","Ringan (1 s/d 5 Tahun)",34408,11137291811,187162100,11324453911],
+  ["Kab. Gorontalo","Sedang (> 5 s/d 10 Tahun)",30975,7367900729,148644355,7516545084],
+  ["Kab. Gorontalo","Berat (> 10 s/d 20 Tahun)",34965,5623162261,304391150,5927553411],
+  ["Kab. Gorontalo","Sangat Berat (> 20 Tahun)",6426,8446540,344000,8790540],
+  ["Kab. Gorontalo","Kurang dari 1 Tahun (< 1 Thn)",21080,6456111311,52892678,6509003989],
+  ["Kab. Gorontalo","Belum Jatuh Tempo (< 0 Thn)",5251,1806916200,2950850,1809867050],
+  ["Kab. Pohuwato","Ringan (1 s/d 5 Tahun)",15811,5524818362,88879575,5613697937],
+  ["Kab. Pohuwato","Sedang (> 5 s/d 10 Tahun)",13459,3146403698,73059650,3219463348],
+  ["Kab. Pohuwato","Berat (> 10 s/d 20 Tahun)",13860,2323662800,143451500,2467114300],
+  ["Kab. Pohuwato","Sangat Berat (> 20 Tahun)",14,1383700,59600,1443300],
+  ["Kab. Pohuwato","Kurang dari 1 Tahun (< 1 Thn)",9915,3295006882,24738434,3319745316],
+  ["Kab. Pohuwato","Belum Jatuh Tempo (< 0 Thn)",1763,809176362,1487370,810663732],
+  ["Kab. Boalemo","Ringan (1 s/d 5 Tahun)",12365,3527224294,58667005,3585891299],
+  ["Kab. Boalemo","Sedang (> 5 s/d 10 Tahun)",10362,2310867640,48356310,2359223950],
+  ["Kab. Boalemo","Berat (> 10 s/d 20 Tahun)",9439,1546217430,78395600,1624613030],
+  ["Kab. Boalemo","Sangat Berat (> 20 Tahun)",5,368030,42600,410630],
+  ["Kab. Boalemo","Kurang dari 1 Tahun (< 1 Thn)",7321,1988787839,17767592,2006555431],
+  ["Kab. Boalemo","Belum Jatuh Tempo (< 0 Thn)",1443,524225123,535220,524760343],
+  ["Kab. Bone Bolango","Ringan (1 s/d 5 Tahun)",14055,4248279505,71688147,4319967652],
+  ["Kab. Bone Bolango","Sedang (> 5 s/d 10 Tahun)",11495,2338675675,54696207,2393371882],
+  ["Kab. Bone Bolango","Berat (> 10 s/d 20 Tahun)",9747,1656417554,88645660,1745063214],
+  ["Kab. Bone Bolango","Sangat Berat (> 20 Tahun)",5,0,0,0],
+  ["Kab. Bone Bolango","Kurang dari 1 Tahun (< 1 Thn)",9025,2521524500,20827159,2542351659],
+  ["Kab. Bone Bolango","Belum Jatuh Tempo (< 0 Thn)",2559,760747555,1363053,762110608],
+  ["Kab. Gorontalo Utara","Ringan (1 s/d 5 Tahun)",8565,3067272247,53229780,3120502027],
+  ["Kab. Gorontalo Utara","Sedang (> 5 s/d 10 Tahun)",6537,1763048390,44991100,1808039490],
+  ["Kab. Gorontalo Utara","Berat (> 10 s/d 20 Tahun)",4640,787596120,23136000,810732120],
+  ["Kab. Gorontalo Utara","Sangat Berat (> 20 Tahun)",4,0,0,0],
+  ["Kab. Gorontalo Utara","Kurang dari 1 Tahun (< 1 Thn)",5921,2046759978,26944678,2073704656],
+  ["Kab. Gorontalo Utara","Belum Jatuh Tempo (< 0 Thn)",13881,5004566975,29231684,5033798659]
+];
+
+const RAW_KECAMATAN_20261106 = [
+  ["Kota Gorontalo","KOTA TENGAH",4311,1853822877,3845,1301466107,5319,1277357453,13475,4432646437],
+  ["Kota Gorontalo","KOTA SELATAN",3239,1638636032,3590,1178754761,5898,1263383282,12727,4080774075],
+  ["Kota Gorontalo","KOTA TIMUR",3761,1566706818,3670,1012344392,5223,1076085470,12654,3655136680],
+  ["Kota Gorontalo","DUNGINGI",3362,1413640406,3085,857559318,3642,780082150,10089,3051281874],
+  ["Kota Gorontalo","KOTA BARAT",2693,950947738,2451,625021276,2772,512737689,7916,2088706703],
+  ["Kota Gorontalo","SIPATANA",2373,964566884,2070,568001673,2363,452711148,6806,1985279705],
+  ["Kota Gorontalo","DUMBO RAYA",1980,636512642,2069,496358368,2685,482158535,6734,1615029545],
+  ["Kota Gorontalo","HULONTALANGI",2026,655504148,1949,452027932,2694,504515267,6669,1612047347],
+  ["Kota Gorontalo","KOTA UTARA",2336,810251515,1991,461103461,2282,408397835,6609,1679752811],
+  ["Kota Gorontalo","TANPA NAMA KECAMATAN",2,517890,0,0,382,49300,384,567190],
+  ["Kab. Gorontalo","LIMBOTO",6010,2167005128,5523,1580752182,6824,1270143158,18357,5017900468],
+  ["Kab. Gorontalo","TIBAWA",3492,1174351137,3199,842319607,3202,600155835,9893,2616826579],
+  ["Kab. Gorontalo","TELAGA",2531,867457553,2407,578177620,3205,586424765,8143,2032059938],
+  ["Kab. Gorontalo","TELAGA BIRU",2831,1035013209,2365,609611300,2652,521536045,7848,2166160554],
+  ["Kab. Gorontalo","TOLANGOHULA",2193,638911271,2515,603477509,2794,519267975,7502,1761656755],
+  ["Kab. Gorontalo","BOLIYOHUTO",1798,610764938,2007,488867340,2358,413778858,6163,1513411136],
+  ["Kab. Gorontalo","LIMBOTO BARAT",2207,667419896,2023,413635560,1841,310448480,6071,1391503936],
+  ["Kab. Gorontalo","BONGOMEME",1603,509377614,1612,354086629,1957,337309790,5172,1200774033],
+  ["Kab. Gorontalo","BATUDAA",1395,435890684,1322,278415420,1766,308584415,4483,1022890519],
+  ["Kab. Gorontalo","PULUBALA",1627,488960567,1446,329311876,1232,224346095,4305,1042618538],
+  ["Kab. Gorontalo","MOOTILANGO",1484,438746766,1436,310088060,1307,223545250,4227,972380076],
+  ["Kab. Gorontalo","TILANGO",1425,467255541,1063,245674739,675,133402710,3163,846332990],
+  ["Kab. Gorontalo","TANPA NAMA KECAMATAN",16,3449970,22,3305330,3069,71703000,3107,78458300],
+  ["Kab. Gorontalo","TABONGO",1436,459760473,1067,223278295,574,110244950,3077,793283718],
+  ["Kab. Gorontalo","ASPARAGA",1109,325290874,981,210050990,527,92605400,2617,627947264],
+  ["Kab. Gorontalo","TALAGA JAYA",1003,314401148,685,166305608,366,91005285,2054,571712041],
+  ["Kab. Gorontalo","BATUDAA PANTAI",673,204768703,490,94182577,303,48813010,1466,347764290],
+  ["Kab. Gorontalo","BILUHU",415,125083217,290,63354430,143,23912200,848,212349847],
+  ["Kab. Gorontalo","BILATO",499,144895410,277,61039017,64,10863950,840,216798377],
+  ["Kab. Gorontalo","DUNGALIYO",623,226894262,188,49655620,13,2015400,824,278565282],
+  ["Kab. Gorontalo","TELAGA JAYA",37,17271920,53,10495575,65,14615740,155,42383235],
+  ["Kab. Gorontalo","SUMALATA",0,0,3,324900,14,2870000,17,3194900],
+  ["Kab. Gorontalo","TOLINGGULA",0,0,0,0,13,9961100,13,9961100],
+  ["Kab. Gorontalo","TALAGA BIRU",1,1483630,0,0,0,0,1,1483630],
+  ["Kab. Gorontalo","SUWAWA",0,0,0,0,1,0,1,0],
+  ["Kab. Gorontalo","BILUHU TIMUR",0,0,1,134900,0,0,1,134900],
+  ["Kab. Pohuwato","MARISA",2961,1169010380,3005,730158140,2956,486495230,8922,2385663750],
+  ["Kab. Pohuwato","RANDANGAN",1853,695339436,1653,403857683,1814,323347470,5320,1422544589],
+  ["Kab. Pohuwato","BUNTULIA",1521,514130263,1465,315547820,1335,218273130,4321,1047951213],
+  ["Kab. Pohuwato","DUHIADAA",1457,475812256,1366,316425360,1264,228846660,4087,1021084276],
+  ["Kab. Pohuwato","PAGUAT",1586,485263372,1161,253006870,1108,205896430,3855,944166672],
+  ["Kab. Pohuwato","TALUDITI",1011,344631639,920,222216315,1034,174614550,2965,741462504],
+  ["Kab. Pohuwato","PATILANGGIO",1161,385684235,837,197271470,778,136195130,2776,719150835],
+  ["Kab. Pohuwato","POPAYATO",937,410622474,667,180135300,813,160787030,2417,751544804],
+  ["Kab. Pohuwato","LEMITO",940,338251598,658,183231140,810,152885850,2408,674368588],
+  ["Kab. Pohuwato","POPAYATO TIMUR",833,318431512,605,149577700,518,115884840,1956,583894052],
+  ["Kab. Pohuwato","DENGILO",671,189978311,488,101369700,362,59792360,1521,351140371],
+  ["Kab. Pohuwato","WONGGARASI",450,122795948,329,72180120,299,58907150,1078,253883218],
+  ["Kab. Pohuwato","POPAYATO BARAT",429,163547013,304,94329830,339,66951170,1072,324828013],
+  ["Kab. Pohuwato","NAN",1,199500,1,155900,430,78237300,432,78592700],
+  ["Kab. Boalemo","TILAMUTA",3048,944149843,2628,617854620,2220,387715140,7896,1949719603],
+  ["Kab. Boalemo","PAGUYAMAN",2725,800199813,2292,539332180,2407,425477830,7424,1765009823],
+  ["Kab. Boalemo","WONOSARI",2212,590330422,2400,524953000,2162,358477030,6774,1473760452],
+  ["Kab. Boalemo","DULUPI",1357,406944833,892,210161090,720,121184210,2969,738290133],
+  ["Kab. Boalemo","MANANGGU",1146,343148929,836,188311290,846,151327990,2828,682788209],
+  ["Kab. Boalemo","BOTUMOITO",1152,301535346,843,188601190,729,123529640,2724,613666176],
+  ["Kab. Boalemo","PAGUYAMAN PANTAI",561,151299892,363,75109590,236,41529810,1160,267939292],
+  ["Kab. Boalemo","KEC. TILAMUTA",117,31201911,87,13383930,100,14151050,304,58736891],
+  ["Kab. Boalemo","MODELOMO / TILAMUTA",7,2193970,16,746360,16,795030,39,3735360],
+  ["Kab. Boalemo","TANPA NAMA KECAMATAN",30,12673770,4,553200,0,0,34,13226970],
+  ["Kab. Boalemo","BOALEMO",10,2212570,1,217500,3,425300,14,2855370],
+  ["Kab. Bone Bolango","KABILA",2506,728648421,2132,458521887,1703,321771015,6341,1508941323],
+  ["Kab. Bone Bolango","TILONGKABILA",2021,634520581,1583,313854450,1252,210709505,4856,1159084536],
+  ["Kab. Bone Bolango","SUWAWA",1595,502973153,1319,272721695,1257,198510433,4171,974205281],
+  ["Kab. Bone Bolango","BULANGO SELATAN",1141,355157547,909,185612076,665,115199250,2715,655968873],
+  ["Kab. Bone Bolango","TAPA",687,201835925,606,129709447,558,103672450,1851,435217822],
+  ["Kab. Bone Bolango","SUWAWA TENGAH",665,210682147,574,115650375,544,111860780,1783,438193302],
+  ["Kab. Bone Bolango","BULANGO UTARA",659,185308675,508,107272805,428,64421080,1595,357002560],
+  ["Kab. Bone Bolango","KABILA BONE",600,181661284,469,96234027,372,67980088,1441,345875399],
+  ["Kab. Bone Bolango","BOTUPINGGE",669,183308919,439,88701775,309,61641300,1417,333651994],
+  ["Kab. Bone Bolango","BONE PANTAI",512,170625360,471,103584852,342,71811333,1325,346021545],
+  ["Kab. Bone Bolango","SUWAWA TIMUR",499,148617010,381,82010050,399,71905080,1279,302532140],
+  ["Kab. Bone Bolango","BONE",465,164209170,405,82330135,369,70644533,1239,317183838],
+  ["Kab. Bone Bolango","BONE RAYA",441,156926987,406,92217549,370,70730637,1217,319875173],
+  ["Kab. Bone Bolango","BULANGO TIMUR",501,191419859,380,76290197,302,53124900,1183,320834956],
+  ["Kab. Bone Bolango","SUWAWA SELATAN",375,94993874,315,59029010,290,41528750,980,195551634],
+  ["Kab. Bone Bolango","BULAWA",260,85650110,268,66838332,267,49758425,795,202246867],
+  ["Kab. Bone Bolango","BULANGO ULU",316,85297875,163,28563630,125,17028600,604,130890105],
+  ["Kab. Bone Bolango","TANPA NAMA KECAMATAN",124,32849005,154,32010720,184,41258555,462,106118280],
+  ["Kab. Bone Bolango","PERSIAPAN PINOGU",2,382560,8,1386670,11,1506500,21,3275730],
+  ["Kab. Bone Bolango","PINOGU",8,2371470,3,509400,0,0,11,2880870],
+  ["Kab. Bone Bolango","PERWAKILAN PINOGU",9,2527720,1,151500,0,0,10,2679220],
+  ["Kab. Bone Bolango","BANE PANTAI",0,0,1,171300,0,0,1,171300],
+  ["Kab. Gorontalo Utara","KWANDANG",2700,1054516590,2528,671152782,2104,371217320,7332,2096886692],
+  ["Kab. Gorontalo Utara","ANGGREK",1156,429887309,899,234242288,676,115340790,2731,779470387],
+  ["Kab. Gorontalo Utara","ATINGGOLA",718,281606432,667,203649550,709,116524750,2094,601780732],
+  ["Kab. Gorontalo Utara","SUMALATA",842,271071138,489,138990470,401,66165500,1732,476227108],
+  ["Kab. Gorontalo Utara","TOLINGGULA",560,237753040,453,174537610,343,65200430,1356,477491080],
+  ["Kab. Gorontalo Utara","GENTUMA RAYA",562,212275078,451,134575760,121,24882050,1134,371732888],
+  ["Kab. Gorontalo Utara","MONANO",550,167317833,362,78872090,88,20142800,1000,266332723],
+  ["Kab. Gorontalo Utara","TOMILITO",551,182650260,321,74554380,58,8603000,930,265807640],
+  ["Kab. Gorontalo Utara","SUMALATA TIMUR",451,133639857,185,44850730,65,9700490,701,188191077],
+  ["Kab. Gorontalo Utara","BIAU",315,101352920,117,36720430,26,9867990,458,147941340],
+  ["Kab. Gorontalo Utara","PONELO",44,12185120,29,5177300,4,697000,77,18059420],
+  ["Kab. Gorontalo Utara","PONELO KEPULAUAN",56,15779570,15,3995100,1,151500,72,19926170],
+  ["Kab. Gorontalo Utara","KEC.ATINGGOLA",38,12545990,13,3403200,4,660800,55,16609990],
+  ["Kab. Gorontalo Utara","TANPA NAMA KECAMATAN",3,3438610,1,0,33,211500,37,3650110],
+  ["Kab. Gorontalo Utara","BIAWU",10,2095730,2,183500,6,1227100,18,3506330],
+  ["Kab. Gorontalo Utara","DEME SATU",8,1589560,4,2981400,0,0,12,4570960],
+  ["Kab. Gorontalo Utara","KEC.SUMALATA",1,796990,0,0,1,139100,2,936090],
+  ["Kab. Gorontalo Utara","GENTUMA",0,0,1,152900,0,0,1,152900]
+];
+
+// ==================== STATE APLIKASI ====================
+let currentUser = null;
+let currentView = 'ringkasan';
+let kabChartMode = 'unit'; // 'unit' | 'rp'
+let activeDataTab = 'kategori'; // 'kategori' | 'kecamatan'
+let confirmModalAction = null;
+
+let state = {
+  users: [
+    { id: 'USR-1', username: 'bapendaprov', password: 'bapenda2026', nama: 'BAPENDA Prov. Gorontalo', role: 'Admin', status: 'Aktif' },
+    { id: 'USR-2', username: 'admin', password: 'bapenda2026', nama: 'Administrator BAPENDA', role: 'Admin', status: 'Aktif' }
+  ],
+  kategori: RAW_KATEGORI_20261106.map((r, i) => ({
+    id: 'KAT-' + (i + 1),
+    tanggal: '2026-11-06',
+    wilayah: r[0],
+    kategori: r[1],
+    unit: r[2],
+    pokok: r[3],
+    denda: r[4],
+    total: r[5]
+  })),
+  kecamatan: RAW_KECAMATAN_20261106.map((r, i) => ({
+    id: 'KEC-' + (i + 1),
+    tanggal: '2026-11-06',
+    wilayah: r[0],
+    kecamatan: r[1],
+    r_u: r[2], r_rp: r[3],
+    s_u: r[4], s_rp: r[5],
+    b_u: r[6], b_rp: r[7],
+    t_u: r[8], t_rp: r[9]
+  })),
+  alerts: [
+    { id: 'ALT-1', tanggal: '2026-11-06', tipe: 'success', judul: 'Data 6 Kabupaten/Kota Telah Lengkap', deskripsi: 'Seluruh wilayah termasuk Kab. Gorontalo Utara (39.548 unit) telah terintegrasi.' },
+    { id: 'ALT-2', tanggal: '2026-11-06', tipe: 'danger', judul: 'Evaluasi Kategori Berat & Sangat Berat', deskripsi: 'Terdapat lebih dari 115 ribu unit menunggak >10 tahun, perlu penertiban & validasi.' },
+    { id: 'ALT-3', tanggal: '2026-11-06', tipe: 'info', judul: 'Prioritas Penagihan Wilayah Tertinggi', deskripsi: 'Kota Gorontalo & Kab. Gorontalo menyumbang >60% total potensi tunggakan PKB.' }
+  ]
+};
+
+const WILAYAH_ORDER = [
+  'Kota Gorontalo', 'Kab. Gorontalo', 'Kab. Pohuwato',
+  'Kab. Boalemo', 'Kab. Bone Bolango', 'Kab. Gorontalo Utara'
+];
+
+const KATEGORI_META = [
+  { key: 'Ringan (1 s/d 5 Tahun)', short: 'Ringan\n(1–5 thn)', color: '#0D6EFD' },
+  { key: 'Sedang (> 5 s/d 10 Tahun)', short: 'Sedang\n(>5–10 thn)', color: '#1EA358' },
+  { key: 'Berat (> 10 s/d 20 Tahun)', short: 'Berat\n(>10–20 thn)', color: '#F98C26' },
+  { key: 'Sangat Berat (> 20 Tahun)', short: 'Sangat Berat\n(>20 thn)', color: '#7E57C2' },
+  { key: 'Kurang dari 1 Tahun (< 1 Thn)', short: 'Kurang dari\n1 Tahun', color: '#17A2B8' },
+  { key: 'Belum Jatuh Tempo (< 0 Thn)', short: 'Belum Jatuh\nTempo', color: '#475569' }
+];
+
+const WILAYAH_COLORS = ['#0D6EFD', '#1EA358', '#F98C26', '#7E57C2', '#17A2B8', '#475569'];
+
+let charts = {
+  kategori: null,
+  kabupaten: null,
+  kategoriRp: null,
+  rankingWilayah: null
+};
+
+// ==================== UTILITAS FORMATTER ====================
+function fmtInt(n) {
+  return new Intl.NumberFormat('id-ID').format(Math.round(Number(n) || 0));
+}
+function fmtRp(n) {
+  return 'Rp' + new Intl.NumberFormat('id-ID').format(Math.round(Number(n) || 0));
+}
+function fmtRpShort(n) {
+  const val = Number(n) || 0;
+  if (val >= 1e9) return 'Rp' + (val / 1e9).toFixed(2).replace('.', ',') + ' M';
+  if (val >= 1e6) return 'Rp' + (val / 1e6).toFixed(2).replace('.', ',') + ' Jt';
+  return fmtRp(val);
+}
+function fmtDateIndo(iso) {
+  if (!iso) return '-';
+  const parts = iso.split('-');
+  if (parts.length !== 3) return iso;
+  const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const m = parseInt(parts[1], 10) - 1;
+  return `${parseInt(parts[2], 10)} ${bulan[m] || parts[1]} ${parts[0]}`;
+}
+function showToast(msg) {
+  const box = document.getElementById('toast-box');
+  document.getElementById('toast-message').textContent = msg;
+  box.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+}
+
+// ==================== INTEGRASI GAS API ====================
+async function callGAS(payload) {
+  const res = await fetch(GAS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  return await res.json();
+}
+
+// ==================== LOGIN & LOGOUT ====================
+function quickFill(p) {
+  document.getElementById('login-password').value = p;
+}
+
+document.getElementById('toggle-pwd').addEventListener('click', () => {
+  const inp = document.getElementById('login-password');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+});
+
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = 'bapendaprov';
+  const password = document.getElementById('login-password').value.trim();
+  const errBox = document.getElementById('login-error');
+  const errText = document.getElementById('login-error-text');
+  const btn = document.getElementById('login-submit-btn');
+
+  errBox.classList.add('hidden');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="animate-pulse">Memverifikasi...</span>';
+
+  try {
+    if (IS_PREVIEW) {
+      const found = state.users.find(u => (u.username === username || u.username === 'admin') && u.password === password);
+      if (!found) {
+        throw new Error('Password salah. Gunakan password bapenda2026 atau tombol isi cepat di bawah.');
+      }
+      currentUser = { username: found.username, nama: found.nama, role: found.role };
+      enterDashboard();
+    } else {
+      const res = await callGAS({ action: 'login', username, password });
+      if (!res.success) {
+        throw new Error(res.message || 'Password tidak valid.');
+      }
+      currentUser = res.user;
+      if (res.data) {
+        if (Array.isArray(res.data.kategori)) state.kategori = res.data.kategori;
+        if (Array.isArray(res.data.kecamatan)) state.kecamatan = res.data.kecamatan;
+        if (Array.isArray(res.data.alerts)) state.alerts = res.data.alerts;
+        if (Array.isArray(res.data.users)) state.users = res.data.users;
+      }
+      enterDashboard();
+    }
+  } catch (err) {
+    errText.textContent = err.message || 'Gagal menghubungi server.';
+    errBox.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i><span>Masuk ke SITAGIH</span>';
+    lucide.createIcons();
+  }
+});
+
+function enterDashboard() {
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('app-shell').classList.remove('hidden');
+
+  document.getElementById('user-display-name').textContent = currentUser.nama || 'Admin';
+  document.getElementById('user-avatar').textContent = (currentUser.nama || 'A').charAt(0).toUpperCase();
+  document.getElementById('conn-label').textContent = IS_PREVIEW ? 'Mode Preview' : 'Terhubung GAS';
+  document.getElementById('conn-dot').className = 'w-1.5 h-1.5 rounded-full ' + (IS_PREVIEW ? 'bg-amber-400' : 'bg-emerald-400');
+
+  populateCutoffDropdown();
+  renderAdminLists();
+  switchView('ringkasan');
+  showToast(`Selamat datang, ${currentUser.nama || 'Admin'}.`);
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('login-password').value = '';
+  document.getElementById('app-shell').classList.add('hidden');
+  document.getElementById('login-screen').classList.remove('hidden');
+  toggleMobileSidebar(false);
+  showToast('Anda telah keluar dari SITAGIH.');
+}
+
+function toggleMobileSidebar(show) {
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('mobile-backdrop');
+  if (show) {
+    sidebar.classList.remove('-translate-x-full');
+    backdrop.classList.remove('hidden');
+  } else {
+    sidebar.classList.add('-translate-x-full');
+    backdrop.classList.add('hidden');
+  }
+}
+
+function switchView(view) {
+  currentView = view;
+  document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+  const target = document.getElementById('view-' + view);
+  if (target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const isAct = btn.getAttribute('data-nav') === view;
+    btn.className = isAct
+      ? 'nav-btn w-full flex items-center gap-3 px-5 py-3 text-sm font-bold transition text-left bg-[#0D6EFD] text-white border-l-4 border-white shadow-inner'
+      : 'nav-btn w-full flex items-center gap-3 px-5 py-3 text-sm font-semibold transition text-left text-blue-100/90 hover:bg-white/10 hover:text-white border-l-4 border-transparent';
+  });
+
+  toggleMobileSidebar(false);
+  renderAll();
+  const scroller = document.getElementById('main-scroll');
+  if (scroller) scroller.scrollTop = 0;
+}
+
+function populateCutoffDropdown() {
+  const sel = document.getElementById('filter-cutoff');
+  const dates = [...new Set(state.kategori.map(k => k.tanggal))].sort().reverse();
+  const prev = sel.value;
+  sel.innerHTML = dates.map(d => `<option value="${d}">${fmtDateIndo(d)}</option>`).join('');
+  if (prev && dates.includes(prev)) sel.value = prev;
+  else if (dates.length) sel.value = dates[0];
+}
+
+function getActiveFilters() {
+  return {
+    tanggal: document.getElementById('filter-cutoff')?.value || '2026-11-06',
+    wilayah: document.getElementById('filter-wilayah')?.value || 'ALL'
+  };
+}
+
+function onFilterChange() {
+  const { tanggal, wilayah } = getActiveFilters();
+  const kecWil = document.getElementById('filter-kec-wilayah');
+  if (kecWil) kecWil.value = wilayah;
+  const repInfo = document.getElementById('report-active-filter');
+  if (repInfo) {
+    repInfo.textContent = `Cut-off: ${fmtDateIndo(tanggal)} | Wilayah: ${wilayah === 'ALL' ? 'Seluruh Wilayah (6 Kab/Kota)' : wilayah}`;
+  }
+  renderAll();
+}
+
+function selectWilayahFilter(wil) {
+  const sel = document.getElementById('filter-wilayah');
+  if (sel) sel.value = wil;
+  onFilterChange();
+}
+
+function getFilteredKategori() {
+  const { tanggal, wilayah } = getActiveFilters();
+  return state.kategori.filter(k => k.tanggal === tanggal && (wilayah === 'ALL' || k.wilayah === wilayah));
+}
+
+function getWilayahSummary(tanggal) {
+  return WILAYAH_ORDER.map(w => {
+    const sub = state.kategori.filter(k => k.tanggal === tanggal && k.wilayah === w);
+    return {
+      wilayah: w,
+      unit: sub.reduce((a, b) => a + Number(b.unit || 0), 0),
+      pokok: sub.reduce((a, b) => a + Number(b.pokok || 0), 0),
+      denda: sub.reduce((a, b) => a + Number(b.denda || 0), 0),
+      total: sub.reduce((a, b) => a + Number(b.total || 0), 0)
+    };
+  });
+}
+
+function renderAll() {
+  const { tanggal, wilayah } = getActiveFilters();
+  const repInfo = document.getElementById('report-active-filter');
+  if (repInfo) {
+    repInfo.textContent = `Cut-off: ${fmtDateIndo(tanggal)} | Wilayah: ${wilayah === 'ALL' ? 'Seluruh Wilayah (6 Kab/Kota)' : wilayah}`;
+  }
+  if (currentView === 'ringkasan') renderRingkasan();
+  else if (currentView === 'data') renderDataView();
+  else if (currentView === 'kategori') renderKategoriView();
+  else if (currentView === 'wilayah') renderWilayahView();
+  else if (currentView === 'kecamatan') renderKecamatanView();
+  else if (currentView === 'pengaturan') renderAdminLists();
+  lucide.createIcons();
+}
+
+// ==================== MODAL KONFIRMASI CUSTOM ====================
+function openConfirmModal(title, desc, onConfirm) {
+  document.getElementById('confirm-modal-title').textContent = title;
+  document.getElementById('confirm-modal-desc').textContent = desc;
+  confirmModalAction = onConfirm;
+  const modal = document.getElementById('confirm-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  lucide.createIcons();
+}
+
+function closeConfirmModal() {
+  const modal = document.getElementById('confirm-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  confirmModalAction = null;
+}
+
+document.getElementById('confirm-modal-yes').addEventListener('click', async () => {
+  if (typeof confirmModalAction === 'function') {
+    await confirmModalAction();
+  }
+  closeConfirmModal();
+});
+
+// ==================== RENDER VIEW DATA TUNGGAKAN (EDIT, SIMPAN & HAPUS) ====================
+function switchDataTab(tab) {
+  activeDataTab = tab;
+  const isKat = tab === 'kategori';
+  document.getElementById('panel-data-kategori').classList.toggle('hidden', !isKat);
+  document.getElementById('panel-data-kecamatan').classList.toggle('hidden', isKat);
+
+  document.getElementById('tab-data-kategori').className = isKat
+    ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-[#0E2A63] text-white shadow-xs flex items-center gap-2'
+    : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-2';
+  document.getElementById('tab-data-kecamatan').className = !isKat
+    ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-[#0E2A63] text-white shadow-xs flex items-center gap-2'
+    : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-2';
+
+  renderDataView();
+}
+
+function renderDataView() {
+  const { tanggal } = getActiveFilters();
+  if (!document.getElementById('dk-id').value) {
+    document.getElementById('dk-tanggal').value = tanggal;
+  }
+  if (!document.getElementById('dkec-id').value) {
+    document.getElementById('dkec-tanggal').value = tanggal;
+  }
+  if (activeDataTab === 'kategori') renderDataKategoriTable();
+  else renderDataKecamatanTable();
+  lucide.createIcons();
+}
+
+function renderDataKategoriTable() {
+  const { tanggal } = getActiveFilters();
+  const q = (document.getElementById('search-data-kat').value || '').toLowerCase().trim();
+  const wil = document.getElementById('filter-data-kat-wil').value;
+
+  const list = state.kategori.filter(k =>
+    k.tanggal === tanggal &&
+    (wil === 'ALL' || k.wilayah === wil) &&
+    (!q || k.wilayah.toLowerCase().includes(q) || k.kategori.toLowerCase().includes(q))
+  );
+
+  document.getElementById('data-kat-count').textContent = `${list.length} Baris`;
+  document.getElementById('tbody-data-kategori').innerHTML = list.map(k => `
+    <tr class="hover:bg-blue-50/50 transition">
+      <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${fmtDateIndo(k.tanggal)}</td>
+      <td class="py-2.5 px-3 font-bold text-slate-800 whitespace-nowrap">${k.wilayah}</td>
+      <td class="py-2.5 px-3 text-slate-700">${k.kategori}</td>
+      <td class="py-2.5 px-3 text-right font-semibold">${fmtInt(k.unit)}</td>
+      <td class="py-2.5 px-3 text-right">${fmtRp(k.pokok)}</td>
+      <td class="py-2.5 px-3 text-right">${fmtRp(k.denda)}</td>
+      <td class="py-2.5 px-3 text-right font-bold text-[#0E2A63]">${fmtRp(k.total)}</td>
+      <td class="py-2.5 px-3 text-center whitespace-nowrap">
+        <div class="inline-flex items-center gap-1.5">
+          <button type="button" onclick="editDataKategori('${k.id}')" title="Edit Data"
+            class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-400 text-amber-800 hover:text-[#0B2253] border border-amber-200 text-[11px] font-bold transition inline-flex items-center gap-1">
+            <i data-lucide="pencil" class="w-3 h-3"></i><span>Edit</span>
+          </button>
+          <button type="button" onclick="confirmDeleteKategori('${k.id}')" title="Hapus Data"
+            class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-[11px] font-bold transition inline-flex items-center gap-1">
+            <i data-lucide="trash-2" class="w-3 h-3"></i><span>Hapus</span>
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join('') || `<tr><td colspan="8" class="py-8 text-center text-slate-400">Belum ada data kategori untuk filter ini.</td></tr>`;
+  lucide.createIcons();
+}
+
+function editDataKategori(id) {
+  const item = state.kategori.find(k => k.id === id);
+  if (!item) return;
+  document.getElementById('dk-id').value = item.id;
+  document.getElementById('dk-tanggal').value = item.tanggal;
+  document.getElementById('dk-wilayah').value = item.wilayah;
+  document.getElementById('dk-kategori').value = item.kategori;
+  document.getElementById('dk-unit').value = item.unit;
+  document.getElementById('dk-pokok').value = item.pokok;
+  document.getElementById('dk-denda').value = item.denda;
+
+  document.getElementById('badge-edit-kat').classList.remove('hidden');
+  document.getElementById('btn-cancel-dk').classList.remove('hidden');
+  document.getElementById('btn-save-dk-label').textContent = 'Simpan Perubahan';
+  document.getElementById('main-scroll').scrollTo({ top: 0, behavior: 'smooth' });
+  showToast(`Mengedit data ${item.wilayah} — ${item.kategori}`);
+}
+
+function resetFormDataKategori() {
+  document.getElementById('form-data-kategori').reset();
+  document.getElementById('dk-id').value = '';
+  document.getElementById('dk-tanggal').value = getActiveFilters().tanggal;
+  document.getElementById('badge-edit-kat').classList.add('hidden');
+  document.getElementById('btn-cancel-dk').classList.add('hidden');
+  document.getElementById('btn-save-dk-label').textContent = 'Simpan Data';
+}
+
+async function submitDataKategori(e) {
+  e.preventDefault();
+  const editId = document.getElementById('dk-id').value;
+  const pokok = Number(document.getElementById('dk-pokok').value) || 0;
+  const denda = Number(document.getElementById('dk-denda').value) || 0;
+  const rec = {
+    id: editId || ('KAT-' + Date.now()),
+    tanggal: document.getElementById('dk-tanggal').value,
+    wilayah: document.getElementById('dk-wilayah').value,
+    kategori: document.getElementById('dk-kategori').value,
+    unit: Number(document.getElementById('dk-unit').value) || 0,
+    pokok,
+    denda,
+    total: pokok + denda
+  };
+
+  if (!IS_PREVIEW) {
+    await callGAS({ action: 'saveKategori', data: rec });
+  }
+
+  if (editId) {
+    const idx = state.kategori.findIndex(k => k.id === editId);
+    if (idx >= 0) state.kategori[idx] = rec;
+    else state.kategori.push(rec);
+    showToast('Perubahan data kategori berhasil disimpan.');
+  } else {
+    const dupIdx = state.kategori.findIndex(k => k.tanggal === rec.tanggal && k.wilayah === rec.wilayah && k.kategori === rec.kategori);
+    if (dupIdx >= 0) {
+      rec.id = state.kategori[dupIdx].id;
+      state.kategori[dupIdx] = rec;
+      showToast('Data kategori yang sama telah diperbarui.');
+    } else {
+      state.kategori.unshift(rec);
+      showToast('Data kategori baru berhasil ditambahkan.');
+    }
+  }
+
+  populateCutoffDropdown();
+  document.getElementById('filter-cutoff').value = rec.tanggal;
+  resetFormDataKategori();
+  renderDataKategoriTable();
+}
+
+function confirmDeleteKategori(id) {
+  const item = state.kategori.find(k => k.id === id);
+  if (!item) return;
+  openConfirmModal(
+    'Hapus Data Kategori?',
+    `Anda yakin ingin menghapus data tunggakan "${item.kategori}" untuk wilayah ${item.wilayah} (${fmtInt(item.unit)} unit)?`,
+    async () => {
+      if (!IS_PREVIEW) {
+        await callGAS({ action: 'deleteKategori', id });
+      }
+      state.kategori = state.kategori.filter(k => k.id !== id);
+      if (document.getElementById('dk-id').value === id) resetFormDataKategori();
+      renderDataKategoriTable();
+      showToast('Data kategori berhasil dihapus.');
+    }
+  );
+}
+
+function renderDataKecamatanTable() {
+  const { tanggal } = getActiveFilters();
+  const q = (document.getElementById('search-data-kec').value || '').toLowerCase().trim();
+  const wil = document.getElementById('filter-data-kec-wil').value;
+
+  const list = state.kecamatan.filter(k =>
+    k.tanggal === tanggal &&
+    (wil === 'ALL' || k.wilayah === wil) &&
+    (!q || k.kecamatan.toLowerCase().includes(q) || k.wilayah.toLowerCase().includes(q))
+  );
+
+  document.getElementById('data-kec-count').textContent = `${list.length} Baris`;
+  document.getElementById('tbody-data-kecamatan').innerHTML = list.map(k => `
+    <tr class="hover:bg-blue-50/50 transition">
+      <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${k.wilayah}</td>
+      <td class="py-2.5 px-3 font-bold text-slate-800 whitespace-nowrap">${k.kecamatan}</td>
+      <td class="py-2.5 px-3 text-right whitespace-nowrap">${fmtInt(k.r_u)} U<br><span class="text-[10px] text-slate-500">${fmtRpShort(k.r_rp)}</span></td>
+      <td class="py-2.5 px-3 text-right whitespace-nowrap">${fmtInt(k.s_u)} U<br><span class="text-[10px] text-slate-500">${fmtRpShort(k.s_rp)}</span></td>
+      <td class="py-2.5 px-3 text-right whitespace-nowrap">${fmtInt(k.b_u)} U<br><span class="text-[10px] text-slate-500">${fmtRpShort(k.b_rp)}</span></td>
+      <td class="py-2.5 px-3 text-right font-bold text-[#0E2A63] whitespace-nowrap">${fmtRp(k.t_rp)}<br><span class="text-[10px] text-blue-600">${fmtInt(k.t_u)} Unit</span></td>
+      <td class="py-2.5 px-3 text-center whitespace-nowrap">
+        <div class="inline-flex items-center gap-1.5">
+          <button type="button" onclick="editDataKecamatan('${k.id}')" title="Edit Kecamatan"
+            class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-400 text-amber-800 hover:text-[#0B2253] border border-amber-200 text-[11px] font-bold transition inline-flex items-center gap-1">
+            <i data-lucide="pencil" class="w-3 h-3"></i><span>Edit</span>
+          </button>
+          <button type="button" onclick="confirmDeleteKecamatan('${k.id}')" title="Hapus Kecamatan"
+            class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-[11px] font-bold transition inline-flex items-center gap-1">
+            <i data-lucide="trash-2" class="w-3 h-3"></i><span>Hapus</span>
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join('') || `<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada data kecamatan untuk filter ini.</td></tr>`;
+  lucide.createIcons();
+}
+
+function editDataKecamatan(id) {
+  const item = state.kecamatan.find(k => k.id === id);
+  if (!item) return;
+  document.getElementById('dkec-id').value = item.id;
+  document.getElementById('dkec-tanggal').value = item.tanggal;
+  document.getElementById('dkec-wilayah').value = item.wilayah;
+  document.getElementById('dkec-nama').value = item.kecamatan;
+  document.getElementById('dkec-ru').value = item.r_u;
+  document.getElementById('dkec-rrp').value = item.r_rp;
+  document.getElementById('dkec-su').value = item.s_u;
+  document.getElementById('dkec-srp').value = item.s_rp;
+  document.getElementById('dkec-bu').value = item.b_u;
+  document.getElementById('dkec-brp').value = item.b_rp;
+
+  document.getElementById('badge-edit-kec').classList.remove('hidden');
+  document.getElementById('btn-cancel-dkec').classList.remove('hidden');
+  document.getElementById('btn-save-dkec-label').textContent = 'Simpan Perubahan';
+  document.getElementById('main-scroll').scrollTo({ top: 0, behavior: 'smooth' });
+  showToast(`Mengedit data Kecamatan ${item.kecamatan}`);
+}
+
+function resetFormDataKecamatan() {
+  document.getElementById('form-data-kecamatan').reset();
+  document.getElementById('dkec-id').value = '';
+  document.getElementById('dkec-tanggal').value = getActiveFilters().tanggal;
+  document.getElementById('badge-edit-kec').classList.add('hidden');
+  document.getElementById('btn-cancel-dkec').classList.add('hidden');
+  document.getElementById('btn-save-dkec-label').textContent = 'Simpan Data Kecamatan';
+}
+
+async function submitDataKecamatan(e) {
+  e.preventDefault();
+  const editId = document.getElementById('dkec-id').value;
+  const r_u = Number(document.getElementById('dkec-ru').value) || 0;
+  const r_rp = Number(document.getElementById('dkec-rrp').value) || 0;
+  const s_u = Number(document.getElementById('dkec-su').value) || 0;
+  const s_rp = Number(document.getElementById('dkec-srp').value) || 0;
+  const b_u = Number(document.getElementById('dkec-bu').value) || 0;
+  const b_rp = Number(document.getElementById('dkec-brp').value) || 0;
+
+  const rec = {
+    id: editId || ('KEC-' + Date.now()),
+    tanggal: document.getElementById('dkec-tanggal').value,
+    wilayah: document.getElementById('dkec-wilayah').value,
+    kecamatan: document.getElementById('dkec-nama').value.trim().toUpperCase(),
+    r_u, r_rp, s_u, s_rp, b_u, b_rp,
+    t_u: r_u + s_u + b_u,
+    t_rp: r_rp + s_rp + b_rp
+  };
+
+  if (!IS_PREVIEW) {
+    await callGAS({ action: 'saveKecamatan', data: rec });
+  }
+
+  if (editId) {
+    const idx = state.kecamatan.findIndex(k => k.id === editId);
+    if (idx >= 0) state.kecamatan[idx] = rec;
+    else state.kecamatan.push(rec);
+    showToast('Perubahan data kecamatan berhasil disimpan.');
+  } else {
+    state.kecamatan.unshift(rec);
+    showToast('Data kecamatan baru berhasil ditambahkan.');
+  }
+
+  resetFormDataKecamatan();
+  renderDataKecamatanTable();
+}
+
+function confirmDeleteKecamatan(id) {
+  const item = state.kecamatan.find(k => k.id === id);
+  if (!item) return;
+  openConfirmModal(
+    'Hapus Data Kecamatan?',
+    `Anda yakin ingin menghapus data tunggakan Kecamatan "${item.kecamatan}" (${item.wilayah})?`,
+    async () => {
+      if (!IS_PREVIEW) {
+        await callGAS({ action: 'deleteKecamatan', id });
+      }
+      state.kecamatan = state.kecamatan.filter(k => k.id !== id);
+      if (document.getElementById('dkec-id').value === id) resetFormDataKecamatan();
+      renderDataKecamatanTable();
+      showToast('Data kecamatan berhasil dihapus.');
+    }
+  );
+}
+
+// ==================== RENDER VIEW 1: RINGKASAN EKSEKUTIF ====================
+function renderRingkasan() {
+  const { tanggal, wilayah } = getActiveFilters();
+  const rows = getFilteredKategori();
+
+  const totUnit = rows.reduce((a, b) => a + Number(b.unit || 0), 0);
+  const totPokok = rows.reduce((a, b) => a + Number(b.pokok || 0), 0);
+  const totDenda = rows.reduce((a, b) => a + Number(b.denda || 0), 0);
+  const totAll = rows.reduce((a, b) => a + Number(b.total || 0), 0);
+
+  document.getElementById('kpi-unit').textContent = fmtInt(totUnit);
+  document.getElementById('kpi-unit-sub').textContent = wilayah === 'ALL' ? '6 Kab/Kota Lengkap' : wilayah;
+  document.getElementById('kpi-pokok').textContent = fmtRpShort(totPokok);
+  document.getElementById('kpi-pokok-full').textContent = fmtRp(totPokok);
+  document.getElementById('kpi-denda').textContent = fmtRpShort(totDenda);
+  document.getElementById('kpi-denda-full').textContent = fmtRp(totDenda);
+  document.getElementById('kpi-total').textContent = fmtRpShort(totAll);
+  document.getElementById('kpi-total-full').textContent = fmtRp(totAll);
+
+  // Info banner dinamis
+  document.getElementById('info-banner-text').textContent = wilayah === 'ALL'
+    ? `Data per ${fmtDateIndo(tanggal)} merupakan agregasi lengkap dari seluruh 6 (enam) Kabupaten/Kota di Provinsi Gorontalo, termasuk Kabupaten Gorontalo Utara yang telah tersedia lengkap dalam basis data SITAGIH.`
+    : `Menampilkan rincian data tunggakan PKB khusus wilayah ${wilayah} per cut-off ${fmtDateIndo(tanggal)}. Pilih "Seluruh Wilayah" untuk melihat agregasi provinsi.`;
+
+  // Grafik 1: Komposisi Kategori
+  const katData = KATEGORI_META.map(m => {
+    const u = rows.filter(r => r.kategori === m.key).reduce((a, b) => a + Number(b.unit || 0), 0);
+    return { label: m.short.split('\n'), unit: u, pct: totUnit ? (u / totUnit) * 100 : 0, color: m.color };
+  });
+
+  if (charts.kategori) charts.kategori.destroy();
+  charts.kategori = new Chart(document.getElementById('chart-kategori'), {
+    type: 'bar',
+    plugins: [ChartDataLabels],
+    data: {
+      labels: katData.map(d => d.label),
+      datasets: [{
+        data: katData.map(d => Number(d.pct.toFixed(1))),
+        backgroundColor: katData.map(d => d.color),
+        borderRadius: 6,
+        maxBarThickness: 46
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `${fmtInt(katData[ctx.dataIndex].unit)} Unit (${ctx.raw}%)`
+          }
+        },
+        datalabels: {
+          anchor: 'end', align: 'top', offset: 2,
+          color: '#0E2A63', font: { weight: 'bold', size: 11 },
+          formatter: (v) => v.toFixed(1).replace('.', ',') + '%'
+        }
+      },
+      scales: {
+        y: { beginAtZero: true, suggestedMax: 42, ticks: { callback: v => v + '%', font: { size: 11 } }, grid: { color: '#E2E8F0' } },
+        x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+      }
+    }
+  });
+
+  // Grafik 2: Perbandingan Kab/Kota
+  renderKabChart(tanggal);
+
+  // Tabel Rekapitulasi Wilayah
+  const wilSum = getWilayahSummary(tanggal);
+  const tbody = document.getElementById('tbody-rekap-wilayah');
+  let html = wilSum.map((w) => `
+    <tr onclick="selectWilayahFilter('${w.wilayah}')" class="cursor-pointer transition ${wilayah === w.wilayah ? 'bg-blue-50 font-bold' : 'hover:bg-blue-50/50'}">
+      <td class="py-2.5 px-3.5 font-bold text-slate-800">${w.wilayah}</td>
+      <td class="py-2.5 px-3 text-right font-semibold">${fmtInt(w.unit)}</td>
+      <td class="py-2.5 px-3 text-right">${fmtRpShort(w.pokok)}</td>
+      <td class="py-2.5 px-3 text-right">${fmtRpShort(w.denda)}</td>
+      <td class="py-2.5 px-3.5 text-right font-extrabold text-[#0E2A63]">${fmtRpShort(w.total)}</td>
+    </tr>
+  `).join('');
+
+  const grandU = wilSum.reduce((a, b) => a + b.unit, 0);
+  const grandP = wilSum.reduce((a, b) => a + b.pokok, 0);
+  const grandD = wilSum.reduce((a, b) => a + b.denda, 0);
+  const grandT = wilSum.reduce((a, b) => a + b.total, 0);
+  html += `
+    <tr class="bg-[#0E2A63] text-white font-bold">
+      <td class="py-2.5 px-3.5">TOTAL (6 WILAYAH)</td>
+      <td class="py-2.5 px-3 text-right">${fmtInt(grandU)}</td>
+      <td class="py-2.5 px-3 text-right">${fmtRpShort(grandP)}</td>
+      <td class="py-2.5 px-3 text-right">${fmtRpShort(grandD)}</td>
+      <td class="py-2.5 px-3.5 text-right text-amber-300">${fmtRpShort(grandT)}</td>
+    </tr>
+  `;
+  tbody.innerHTML = html;
+
+  // Panel Perhatian Pimpinan
+  const alertBox = document.getElementById('alerts-container');
+  alertBox.innerHTML = state.alerts.map(a => {
+    const styles = {
+      danger: { bg: 'bg-red-50 border-red-200', iconBg: 'bg-red-600', title: 'text-red-900', text: 'text-red-800', icon: 'alert-circle' },
+      info: { bg: 'bg-blue-50 border-blue-200', iconBg: 'bg-blue-600', title: 'text-blue-900', text: 'text-blue-800', icon: 'info' },
+      success: { bg: 'bg-green-50 border-green-200', iconBg: 'bg-green-600', title: 'text-green-900', text: 'text-green-800', icon: 'check' }
+    }[a.tipe] || { bg: 'bg-blue-50 border-blue-200', iconBg: 'bg-blue-600', title: 'text-blue-900', text: 'text-blue-800', icon: 'info' };
+    return `
+      <div class="rounded-xl border p-3.5 flex items-start gap-3 ${styles.bg}">
+        <div class="w-8 h-8 rounded-full ${styles.iconBg} text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+          <i data-lucide="${styles.icon}" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <h4 class="text-xs sm:text-sm font-bold ${styles.title}">${a.judul}</h4>
+          <p class="text-xs ${styles.text} mt-0.5 leading-snug">${a.deskripsi}</p>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function setKabChartMode(mode) {
+  kabChartMode = mode;
+  document.getElementById('toggle-kab-unit').className = mode === 'unit'
+    ? 'px-2.5 py-1 rounded-md bg-blue-600 text-white transition'
+    : 'px-2.5 py-1 rounded-md text-blue-100 hover:text-white transition';
+  document.getElementById('toggle-kab-rp').className = mode === 'rp'
+    ? 'px-2.5 py-1 rounded-md bg-blue-600 text-white transition'
+    : 'px-2.5 py-1 rounded-md text-blue-100 hover:text-white transition';
+  renderKabChart(getActiveFilters().tanggal);
+}
+
+function renderKabChart(tanggal) {
+  const wilSum = getWilayahSummary(tanggal);
+  const isUnit = kabChartMode === 'unit';
+  const vals = wilSum.map(w => isUnit ? w.unit : Number((w.total / 1e9).toFixed(2)));
+
+  if (charts.kabupaten) charts.kabupaten.destroy();
+  charts.kabupaten = new Chart(document.getElementById('chart-kabupaten'), {
+    type: 'bar',
+    plugins: [ChartDataLabels],
+    data: {
+      labels: wilSum.map(w => w.wilayah.replace('Kab. ', 'Kab.\n').replace('Kota ', 'Kota\n')),
+      datasets: [{
+        data: vals,
+        backgroundColor: WILAYAH_COLORS,
+        borderRadius: 6,
+        maxBarThickness: 44
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => isUnit ? `${fmtInt(ctx.raw)} Unit` : fmtRp(wilSum[ctx.dataIndex].total)
+          }
+        },
+        datalabels: {
+          anchor: 'end', align: 'top', offset: 2,
+          color: '#0E2A63', font: { weight: 'bold', size: 10 },
+          formatter: (v) => isUnit ? fmtInt(v) : v.toFixed(1).replace('.', ',') + 'M'
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            font: { size: 11 },
+            callback: v => isUnit ? (v >= 1000 ? (v / 1000) + 'K' : v) : v + 'M'
+          },
+          grid: { color: '#E2E8F0' }
+        },
+        x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } }
+      }
+    }
+  });
+}
+
+// ==================== RENDER VIEW 2: ANALISIS KATEGORI ====================
+function renderKategoriView() {
+  const rows = getFilteredKategori();
+  const totUnit = rows.reduce((a, b) => a + Number(b.unit || 0), 0);
+
+  const grouped = KATEGORI_META.map(m => {
+    const sub = rows.filter(r => r.kategori === m.key);
+    const u = sub.reduce((a, b) => a + Number(b.unit || 0), 0);
+    const p = sub.reduce((a, b) => a + Number(b.pokok || 0), 0);
+    const d = sub.reduce((a, b) => a + Number(b.denda || 0), 0);
+    const t = sub.reduce((a, b) => a + Number(b.total || 0), 0);
+    return { ...m, unit: u, pct: totUnit ? (u / totUnit) * 100 : 0, pokok: p, denda: d, total: t };
+  });
+
+  // 4 Kartu Kategori Utama
+  document.getElementById('kategori-cards').innerHTML = grouped.slice(0, 4).map(g => `
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 border-t-4" style="border-top-color:${g.color}">
+      <p class="text-xs font-bold text-slate-500 uppercase">${g.key}</p>
+      <p class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">${fmtInt(g.unit)} <span class="text-xs font-semibold text-slate-500">Unit</span></p>
+      <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 text-xs">
+        <span class="font-bold" style="color:${g.color}">${g.pct.toFixed(1)}%</span>
+        <span class="font-bold text-slate-700 tabular-nums">${fmtRpShort(g.total)}</span>
+      </div>
+    </div>
+  `).join('');
+
+  // Grafik Nominal Rupiah per Kategori
+  if (charts.kategoriRp) charts.kategoriRp.destroy();
+  charts.kategoriRp = new Chart(document.getElementById('chart-kategori-rp'), {
+    type: 'bar',
+    plugins: [ChartDataLabels],
+    data: {
+      labels: grouped.map(g => g.short.split('\n')),
+      datasets: [{
+        data: grouped.map(g => Number((g.total / 1e9).toFixed(2))),
+        backgroundColor: grouped.map(g => g.color),
+        borderRadius: 6,
+        maxBarThickness: 50
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (ctx) => fmtRp(grouped[ctx.dataIndex].total) } },
+        datalabels: {
+          anchor: 'end', align: 'top', color: '#0E2A63', font: { weight: 'bold', size: 11 },
+          formatter: (v) => 'Rp' + v.toFixed(1).replace('.', ',') + 'M'
+        }
+      },
+      scales: {
+        y: { beginAtZero: true, ticks: { callback: v => 'Rp' + v + 'M' }, grid: { color: '#E2E8F0' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // Tabel Detail Kategori
+  const tPokok = grouped.reduce((a, b) => a + b.pokok, 0);
+  const tDenda = grouped.reduce((a, b) => a + b.denda, 0);
+  const tTotal = grouped.reduce((a, b) => a + b.total, 0);
+  document.getElementById('tbody-kategori-detail').innerHTML = grouped.map(g => `
+    <tr class="hover:bg-blue-50/40">
+      <td class="py-3 px-4 font-semibold text-slate-800 flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full shrink-0" style="background:${g.color}"></span>${g.key}
+      </td>
+      <td class="py-3 px-4 text-right font-semibold">${fmtInt(g.unit)}</td>
+      <td class="py-3 px-4 text-right font-bold text-blue-700">${g.pct.toFixed(2)}%</td>
+      <td class="py-3 px-4 text-right">${fmtRp(g.pokok)}</td>
+      <td class="py-3 px-4 text-right">${fmtRp(g.denda)}</td>
+      <td class="py-3 px-4 text-right font-bold text-[#0E2A63]">${fmtRp(g.total)}</td>
+    </tr>
+  `).join('') + `
+    <tr class="bg-[#0E2A63] text-white font-bold">
+      <td class="py-3 px-4">TOTAL</td>
+      <td class="py-3 px-4 text-right">${fmtInt(totUnit)}</td>
+      <td class="py-3 px-4 text-right">100,00%</td>
+      <td class="py-3 px-4 text-right">${fmtRp(tPokok)}</td>
+      <td class="py-3 px-4 text-right">${fmtRp(tDenda)}</td>
+      <td class="py-3 px-4 text-right text-amber-300">${fmtRp(tTotal)}</td>
+    </tr>
+  `;
+}
+
+// ==================== RENDER VIEW 3: KABUPATEN/KOTA ====================
+function renderWilayahView() {
+  const { tanggal } = getActiveFilters();
+  const sortBy = document.getElementById('sort-wilayah').value;
+  const wilSum = getWilayahSummary(tanggal).sort((a, b) => b[sortBy] - a[sortBy]);
+  const totUnit = wilSum.reduce((a, b) => a + b.unit, 0);
+
+  if (charts.rankingWilayah) charts.rankingWilayah.destroy();
+  charts.rankingWilayah = new Chart(document.getElementById('chart-ranking-wilayah'), {
+    type: 'bar',
+    plugins: [ChartDataLabels],
+    data: {
+      labels: wilSum.map(w => w.wilayah),
+      datasets: [{
+        data: wilSum.map(w => sortBy === 'unit' ? w.unit : Number((w[sortBy] / 1e9).toFixed(2))),
+        backgroundColor: WILAYAH_COLORS,
+        borderRadius: 6,
+        maxBarThickness: 32
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        datalabels: {
+          anchor: 'end', align: 'right', color: '#0E2A63', font: { weight: 'bold', size: 11 },
+          formatter: (v) => sortBy === 'unit' ? fmtInt(v) + ' Unit' : 'Rp' + v.toFixed(2).replace('.', ',') + ' M'
+        }
+      },
+      scales: {
+        x: { beginAtZero: true, grid: { color: '#E2E8F0' } },
+        y: { grid: { display: false }, ticks: { font: { weight: 'bold' } } }
+      }
+    }
+  });
+
+  document.getElementById('tbody-wilayah-ranking').innerHTML = wilSum.map((w, i) => `
+    <tr class="hover:bg-blue-50/40">
+      <td class="py-3 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold ${i === 0 ? 'bg-amber-400 text-navy-950' : 'bg-slate-100 text-slate-700'}">${i + 1}</span></td>
+      <td class="py-3 px-3 font-bold text-slate-800">${w.wilayah}</td>
+      <td class="py-3 px-3 text-right font-semibold">${fmtInt(w.unit)}</td>
+      <td class="py-3 px-3 text-right text-blue-700 font-semibold">${totUnit ? ((w.unit / totUnit) * 100).toFixed(1) : 0}%</td>
+      <td class="py-3 px-3 text-right">${fmtRp(w.pokok)}</td>
+      <td class="py-3 px-3 text-right">${fmtRp(w.denda)}</td>
+      <td class="py-3 px-3 text-right font-bold text-[#0E2A63]">${fmtRp(w.total)}</td>
+      <td class="py-3 px-3 text-center">
+        <button type="button" onclick="selectWilayahFilter('${w.wilayah}'); switchView('ringkasan');" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white text-xs font-bold transition">Detail</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ==================== RENDER VIEW 4: KECAMATAN ====================
+function renderKecamatanView() {
+  const { tanggal } = getActiveFilters();
+  const q = (document.getElementById('search-kecamatan').value || '').toLowerCase().trim();
+  const wil = document.getElementById('filter-kec-wilayah').value;
+  const sort = document.getElementById('sort-kecamatan').value;
+
+  let list = state.kecamatan.filter(k =>
+    k.tanggal === tanggal &&
+    (wil === 'ALL' || k.wilayah === wil) &&
+    (!q || k.kecamatan.toLowerCase().includes(q) || k.wilayah.toLowerCase().includes(q))
+  );
+
+  if (sort === 'name') list.sort((a, b) => a.kecamatan.localeCompare(b.kecamatan));
+  else list.sort((a, b) => b[sort] - a[sort]);
+
+  document.getElementById('kec-count-badge').textContent = `${list.length} Kecamatan`;
+
+  document.getElementById('tbody-kecamatan').innerHTML = list.map((k, i) => `
+    <tr class="hover:bg-blue-50/50">
+      <td class="py-2.5 px-3 text-slate-500">${i + 1}</td>
+      <td class="py-2.5 px-3 font-medium text-slate-600 whitespace-nowrap">${k.wilayah}</td>
+      <td class="py-2.5 px-3 font-bold text-slate-800 whitespace-nowrap">${k.kecamatan}</td>
+      <td class="py-2.5 px-3 text-right">${fmtInt(k.r_u)}</td>
+      <td class="py-2.5 px-3 text-right">${fmtRp(k.r_rp)}</td>
+      <td class="py-2.5 px-3 text-right">${fmtInt(k.s_u)}</td>
+      <td class="py-2.5 px-3 text-right">${fmtRp(k.s_rp)}</td>
+      <td class="py-2.5 px-3 text-right">${fmtInt(k.b_u)}</td>
+      <td class="py-2.5 px-3 text-right">${fmtRp(k.b_rp)}</td>
+      <td class="py-2.5 px-3 text-right font-bold bg-blue-50/60">${fmtInt(k.t_u)}</td>
+      <td class="py-2.5 px-3 text-right font-bold text-[#0E2A63] bg-blue-50/60">${fmtRp(k.t_rp)}</td>
+    </tr>
+  `).join('') || `<tr><td colspan="11" class="py-8 text-center text-slate-400">Data kecamatan tidak ditemukan.</td></tr>`;
+
+  const sum = list.reduce((a, b) => ({
+    r_u: a.r_u + b.r_u, r_rp: a.r_rp + b.r_rp,
+    s_u: a.s_u + b.s_u, s_rp: a.s_rp + b.s_rp,
+    b_u: a.b_u + b.b_u, b_rp: a.b_rp + b.b_rp,
+    t_u: a.t_u + b.t_u, t_rp: a.t_rp + b.t_rp
+  }), { r_u:0, r_rp:0, s_u:0, s_rp:0, b_u:0, b_rp:0, t_u:0, t_rp:0 });
+
+  document.getElementById('tfoot-kecamatan').innerHTML = `
+    <tr>
+      <td colspan="3" class="py-3 px-3">TOTAL (${list.length} KECAMATAN)</td>
+      <td class="py-3 px-3 text-right">${fmtInt(sum.r_u)}</td>
+      <td class="py-3 px-3 text-right">${fmtRp(sum.r_rp)}</td>
+      <td class="py-3 px-3 text-right">${fmtInt(sum.s_u)}</td>
+      <td class="py-3 px-3 text-right">${fmtRp(sum.s_rp)}</td>
+      <td class="py-3 px-3 text-right">${fmtInt(sum.b_u)}</td>
+      <td class="py-3 px-3 text-right">${fmtRp(sum.b_rp)}</td>
+      <td class="py-3 px-3 text-right text-amber-300">${fmtInt(sum.t_u)}</td>
+      <td class="py-3 px-3 text-right text-amber-300">${fmtRp(sum.t_rp)}</td>
+    </tr>
+  `;
+}
+
+// ==================== VIEW 5: EXPORT PDF & EXCEL ====================
+function exportPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('landscape', 'mm', 'a4');
+  const { tanggal, wilayah } = getActiveFilters();
+  const reportType = document.getElementById('report-type').value;
+
+  // Kop Resmi
+  doc.setFillColor(14, 42, 99);
+  doc.rect(0, 0, 297, 26, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(15);
+  doc.setFont('helvetica', 'bold');
+  doc.text('PEMERINTAH PROVINSI GORONTALO — BAPENDA', 14, 11);
+  doc.setFontSize(10);
+  doc.setTextColor(245, 183, 0);
+  doc.text('SITAGIH (Sistem Informasi Tunggakan dan Penagihan PKB)', 14, 18);
+  doc.setTextColor(220, 230, 255);
+  doc.setFontSize(9);
+  doc.text(`Cut-off: ${fmtDateIndo(tanggal)}  |  Wilayah: ${wilayah === 'ALL' ? 'Seluruh Wilayah (6 Kab/Kota)' : wilayah}`, 283, 18, { align: 'right' });
+
+  let y = 34;
+  if (reportType === 'lengkap' || reportType === 'ringkasan') {
+    doc.setTextColor(14, 42, 99);
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'bold');
+    doc.text('1. Rekapitulasi Tunggakan PKB per Kabupaten/Kota', 14, y);
+    const wilSum = getWilayahSummary(tanggal);
+    doc.autoTable({
+      startY: y + 3,
+      head: [['No', 'Kabupaten/Kota', 'Jumlah Unit', 'Pokok PKB (Rp)', 'Denda PKB (Rp)', 'Total (Rp)']],
+      body: wilSum.map((w, i) => [i + 1, w.wilayah, fmtInt(w.unit), fmtRp(w.pokok), fmtRp(w.denda), fmtRp(w.total)]),
+      headStyles: { fillColor: [14, 42, 99] },
+      styles: { fontSize: 8 }
+    });
+    y = doc.lastAutoTable.finalY + 10;
+  }
+
+  if (reportType === 'lengkap' || reportType === 'kategori') {
+    if (y > 150) { doc.addPage(); y = 20; }
+    doc.setTextColor(14, 42, 99);
+    doc.setFontSize(11);
+    doc.text('2. Rekapitulasi Berdasarkan Kategori Tunggakan', 14, y);
+    const rows = getFilteredKategori();
+    const bodyKat = KATEGORI_META.map((m, i) => {
+      const sub = rows.filter(r => r.kategori === m.key);
+      return [
+        i + 1, m.key,
+        fmtInt(sub.reduce((a, b) => a + b.unit, 0)),
+        fmtRp(sub.reduce((a, b) => a + b.pokok, 0)),
+        fmtRp(sub.reduce((a, b) => a + b.denda, 0)),
+        fmtRp(sub.reduce((a, b) => a + b.total, 0))
+      ];
+    });
+    doc.autoTable({
+      startY: y + 3,
+      head: [['No', 'Kategori Tunggakan', 'Jumlah Unit', 'Pokok PKB (Rp)', 'Denda PKB (Rp)', 'Total (Rp)']],
+      body: bodyKat,
+      headStyles: { fillColor: [14, 42, 99] },
+      styles: { fontSize: 8 }
+    });
+    y = doc.lastAutoTable.finalY + 10;
+  }
+
+  if (reportType === 'lengkap' || reportType === 'kecamatan') {
+    doc.addPage();
+    doc.setTextColor(14, 42, 99);
+    doc.setFontSize(11);
+    doc.text('3. Rekapitulasi Tunggakan Berdasarkan Kecamatan', 14, 18);
+    const kecList = state.kecamatan.filter(k => k.tanggal === tanggal && (wilayah === 'ALL' || k.wilayah === wilayah));
+    doc.autoTable({
+      startY: 22,
+      head: [['No', 'Kab/Kota', 'Kecamatan', 'Ringan (U)', 'Ringan (Rp)', 'Sedang (U)', 'Sedang (Rp)', 'Berat (U)', 'Berat (Rp)', 'Total (U)', 'Total (Rp)']],
+      body: kecList.map((k, i) => [i + 1, k.wilayah, k.kecamatan, fmtInt(k.r_u), fmtRp(k.r_rp), fmtInt(k.s_u), fmtRp(k.s_rp), fmtInt(k.b_u), fmtRp(k.b_rp), fmtInt(k.t_u), fmtRp(k.t_rp)]),
+      headStyles: { fillColor: [14, 42, 99] },
+      styles: { fontSize: 7 }
+    });
+  }
+
+  doc.save(`Laporan_SITAGIH_${tanggal}.pdf`);
+  showToast('Laporan PDF berhasil diunduh.');
+}
+
+function exportExcel() {
+  const { tanggal, wilayah } = getActiveFilters();
+  const wb = XLSX.utils.book_new();
+
+  // Sheet 1: Ringkasan Wilayah
+  const wilSum = getWilayahSummary(tanggal).map((w, i) => ({
+    No: i + 1, Wilayah: w.wilayah, Jumlah_Unit: w.unit,
+    Pokok_PKB: w.pokok, Denda_PKB: w.denda, Total_PKB: w.total
+  }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(wilSum), 'Ringkasan_Wilayah');
+
+  // Sheet 2: Rekap Kategori
+  const katRows = getFilteredKategori().map(r => ({
+    Tanggal_Cutoff: r.tanggal, Kabupaten_Kota: r.wilayah, Kategori: r.kategori,
+    Jumlah_Unit: r.unit, Pokok_PKB: r.pokok, Denda_PKB: r.denda, Total: r.total
+  }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(katRows), 'Rekap_Kategori');
+
+  // Sheet 3: Rekap Kecamatan
+  const kecRows = state.kecamatan
+    .filter(k => k.tanggal === tanggal && (wilayah === 'ALL' || k.wilayah === wilayah))
+    .map(k => ({
+      Tanggal_Cutoff: k.tanggal, Kabupaten_Kota: k.wilayah, Kecamatan: k.kecamatan,
+      Ringan_Unit: k.r_u, Ringan_Rp: k.r_rp, Sedang_Unit: k.s_u, Sedang_Rp: k.s_rp,
+      Berat_Unit: k.b_u, Berat_Rp: k.b_rp, Total_3Kat_Unit: k.t_u, Total_3Kat_Rp: k.t_rp
+    }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(kecRows), 'Rekap_Kecamatan');
+
+  XLSX.writeFile(wb, `SITAGIH_BAPENDA_Gorontalo_${tanggal}.xlsx`);
+  showToast('File Excel (.xlsx) berhasil diunduh.');
+}
+
+// ==================== VIEW 6: ADMIN CRUD ====================
+async function handleSaveKategori(e) {
+  e.preventDefault();
+  const rec = {
+    id: 'KAT-' + Date.now(),
+    tanggal: document.getElementById('inp-kat-tgl').value,
+    wilayah: document.getElementById('inp-kat-wil').value,
+    kategori: document.getElementById('inp-kat-nama').value,
+    unit: Number(document.getElementById('inp-kat-unit').value),
+    pokok: Number(document.getElementById('inp-kat-pokok').value),
+    denda: Number(document.getElementById('inp-kat-denda').value)
+  };
+  rec.total = rec.pokok + rec.denda;
+
+  if (!IS_PREVIEW) await callGAS({ action: 'saveKategori', data: rec });
+
+  const idx = state.kategori.findIndex(k => k.tanggal === rec.tanggal && k.wilayah === rec.wilayah && k.kategori === rec.kategori);
+  if (idx >= 0) state.kategori[idx] = rec;
+  else state.kategori.push(rec);
+
+  populateCutoffDropdown();
+  document.getElementById('filter-cutoff').value = rec.tanggal;
+  e.target.reset();
+  document.getElementById('inp-kat-tgl').value = rec.tanggal;
+  showToast('Data kategori tunggakan berhasil disimpan.');
+  renderAll();
+}
+
+async function handleSaveAlert(e) {
+  e.preventDefault();
+  const rec = {
+    id: 'ALT-' + Date.now(),
+    tanggal: getActiveFilters().tanggal,
+    tipe: document.getElementById('inp-alert-type').value,
+    judul: document.getElementById('inp-alert-judul').value.trim(),
+    deskripsi: document.getElementById('inp-alert-desk').value.trim()
+  };
+  if (!IS_PREVIEW) await callGAS({ action: 'saveAlert', data: rec });
+  state.alerts.unshift(rec);
+  e.target.reset();
+  renderAdminLists();
+  showToast('Catatan Perhatian Pimpinan ditambahkan.');
+}
+
+async function deleteAlert(id) {
+  if (!IS_PREVIEW) await callGAS({ action: 'deleteAlert', id });
+  state.alerts = state.alerts.filter(a => a.id !== id);
+  renderAdminLists();
+  showToast('Catatan dihapus.');
+}
+
+async function handleSaveUser(e) {
+  e.preventDefault();
+  const rec = {
+    id: 'USR-' + Date.now(),
+    username: document.getElementById('inp-usr-username').value.trim(),
+    password: document.getElementById('inp-usr-password').value.trim(),
+    nama: document.getElementById('inp-usr-nama').value.trim(),
+    role: 'Admin',
+    status: 'Aktif'
+  };
+  if (!IS_PREVIEW) await callGAS({ action: 'saveUser', data: rec });
+  state.users.push(rec);
+  e.target.reset();
+  renderAdminLists();
+  showToast('Akun Admin baru berhasil disimpan.');
+}
+
+async function deleteUser(id) {
+  if (state.users.length <= 1) return showToast('Minimal harus tersisa 1 pengguna.');
+  if (!IS_PREVIEW) await callGAS({ action: 'deleteUser', id });
+  state.users = state.users.filter(u => u.id !== id);
+  renderAdminLists();
+  showToast('Pengguna dihapus.');
+}
+
+function renderAdminLists() {
+  document.getElementById('admin-alert-list').innerHTML = state.alerts.map(a => `
+    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+      <div class="min-w-0">
+        <p class="font-bold text-slate-800 truncate">${a.judul}</p>
+        <p class="text-slate-500 truncate">${a.deskripsi}</p>
+      </div>
+      <button type="button" onclick="deleteAlert('${a.id}')" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+    </div>
+  `).join('');
+
+  document.getElementById('admin-user-list').innerHTML = state.users.map(u => `
+    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+      <div class="min-w-0">
+        <p class="font-bold text-slate-800">${u.nama} <span class="text-blue-600">(@${u.username})</span></p>
+        <p class="text-slate-500">Role: <strong>${u.role}</strong></p>
+      </div>
+      <button type="button" onclick="deleteUser('${u.id}')" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+// ==================== INISIALISASI AWAL ====================
+window.addEventListener('DOMContentLoaded', () => {
+  if (IS_PREVIEW) {
+    document.getElementById('preview-quick-fill').classList.remove('hidden');
+  }
+  lucide.createIcons();
+});
+</script>
+</body>
+</html>
